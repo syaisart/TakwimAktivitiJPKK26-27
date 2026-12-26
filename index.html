@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takwim Aktiviti JPKK 26/27 | Jawatankuasa Perwakilan Kolej Kediaman</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f1f5f9',
+                            100: '#e2e8f0',
+                            200: '#cbd5e1',
+                            700: '#1e293b',
+                            800: '#1e1b4b',
+                            900: '#0f172a',
+                            950: '#090d1a',
+                        },
+                        royal: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                        ocean: {
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        gold: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- ===================================================================== -->
+    <!-- NAVBAR MELEKAT (STICKY NAVIGATION BAR)                                -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white shadow-lg border-b border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo JPKK, Nama & Slogan -->
+                <a href="#" onclick="switchView('takwim'); return false;" class="flex items-center gap-3 group min-w-0">
+                    <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center flex-shrink-0 shadow-md transition-transform duration-300 group-hover:scale-105 overflow-hidden border border-gold-400/40">
+                        <img src="LOGO JPKK_2.png" alt="Logo JPKK" class="jpkk-logo-img w-full h-full object-contain" onerror="handleLogoFallback(this)">
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <span class="block font-extrabold text-base sm:text-lg tracking-tight text-white truncate">
+                            JPKK <span class="text-gold-400">26/27</span>
+                        </span>
+                        <span class="block text-[10px] sm:text-xs text-slate-300 font-medium truncate">
+                            Jawatankuasa Perwakilan Kolej Kediaman
+                        </span>
+                        <span class="jpkk-slogan-text block text-[10px] text-gold-300 italic font-medium truncate">
+                            Sinergi Aspirasi, Manifestasi Progresif
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-1.5">
+                    <button onclick="switchView('takwim')" id="nav-takwim" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-white/10">
+                        <i class="fa-solid fa-calendar-days mr-1.5 text-gold-400"></i>Takwim Utama
+                    </button>
+                    <button onclick="switchView('selesai')" id="nav-selesai" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-white/10">
+                        <i class="fa-solid fa-circle-check mr-1.5 text-emerald-400"></i>Aktiviti Selesai
+                    </button>
+                    <button onclick="switchView('tentang')" id="nav-tentang" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-white/10">
+                        <i class="fa-solid fa-users mr-1.5 text-ocean-500"></i>Tentang Kami
+                    </button>
+
+                    <div class="h-6 w-px bg-white/20 mx-2"></div>
+
+                    <!-- Butang Paparan Admin / Panel Admin -->
+                    <button onclick="handleAdminButtonClick()" id="btn-mode-desktop" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 shadow-md transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>Paparan Admin</span>
+                    </button>
+
+                    <!-- Butang Log Keluar Pantas (Dipaparkan bila Admin Log Masuk) -->
+                    <button onclick="handleAdminLogout()" id="btn-logout-desktop" class="hidden px-3.5 py-2.5 rounded-xl text-sm font-bold bg-rose-600/90 hover:bg-rose-600 text-white shadow transition-all duration-200 flex items-center gap-1.5" title="Log Keluar Admin">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Log Keluar</span>
+                    </button>
+                </nav>
+
+                <!-- Butang Menu Mudah Alih -->
+                <div class="flex lg:hidden items-center gap-2 flex-shrink-0">
+                    <button onclick="handleAdminButtonClick()" id="btn-mode-mobile-top" class="px-3 py-2 rounded-xl text-xs font-bold bg-gold-500 text-navy-950 shadow flex items-center gap-1">
+                        <i class="fa-solid fa-user-shield"></i><span>Admin</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white focus:outline-none" aria-label="Menu">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mudah Alih -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-950 border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="switchView('takwim'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-3">
+                <i class="fa-solid fa-calendar-days text-gold-400 w-5"></i> Takwim Utama
+            </button>
+            <button onclick="switchView('selesai'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-3">
+                <i class="fa-solid fa-circle-check text-emerald-400 w-5"></i> Aktiviti Selesai
+            </button>
+            <button onclick="switchView('tentang'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-white hover:bg-white/10 flex items-center gap-3">
+                <i class="fa-solid fa-users text-ocean-500 w-5"></i> Tentang Kami
+            </button>
+            <button onclick="handleAdminLogout(); toggleMobileMenu();" id="btn-logout-mobile" class="hidden w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-rose-400 hover:bg-rose-500/10 flex items-center gap-3">
+                <i class="fa-solid fa-right-from-bracket w-5"></i> Log Keluar Admin
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- KANDUNGAN UTAMA (MAIN CONTENT CONTAINER)                              -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow">
+
+        <!-- ================================================================= -->
+        <!-- PAPARAN 1: TAKWIM UTAMA (PAPARAN UMUM)                            -->
+        <!-- ================================================================= -->
+        <section id="view-takwim" class="fade-in">
+            <!-- Bahagian Hero & Statistik (Navy + Ungu Diraja + Aksen Emas/Sian) -->
+            <div class="relative bg-gradient-to-br from-navy-900 via-navy-800 to-royal-900 text-white overflow-hidden">
+                <div class="absolute inset-0 opacity-20 pointer-events-none">
+                    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-500 blur-3xl"></div>
+                    <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-ocean-600 blur-3xl"></div>
+                </div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+                    <div class="text-center max-w-4xl mx-auto">
+                        <!-- Lencana Logo Rasmi JPKK -->
+                        <div class="inline-flex items-center justify-center bg-white/95 px-5 py-3 sm:px-6 sm:py-4 rounded-2xl shadow-2xl border-2 border-gold-400/60 mb-6">
+                            <img src="LOGO JPKK_2.png" alt="Logo Rasmi JPKK" class="jpkk-logo-img h-16 sm:h-20 w-auto object-contain" onerror="handleLogoFallback(this)">
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-2">
+                            Takwim Aktiviti <span class="text-gold-400">JPKK 26/27</span>
+                        </h1>
+                        <p class="text-base sm:text-xl font-semibold text-slate-200 mb-4">
+                            Jawatankuasa Perwakilan Kolej Kediaman (JPKK)
+                        </p>
+                        <!-- Slogan Rasmi -->
+                        <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-sm sm:text-base font-bold italic shadow-sm">
+                            <i class="fa-solid fa-quote-left text-xs opacity-80"></i>
+                            <span class="jpkk-slogan-text">Sinergi Aspirasi, Manifestasi Progresif</span>
+                            <i class="fa-solid fa-quote-right text-xs opacity-80"></i>
+                        </div>
+                    </div>
+
+                    <!-- 3 Kad Statistik Dinamik -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-10 max-w-4xl mx-auto">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex items-center gap-4 hover:bg-white/15 transition">
+                            <div class="w-14 h-14 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center text-2xl flex-shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-slate-300 font-medium">Aktiviti Akan Datang</p>
+                                <p id="stat-upcoming" class="text-3xl font-extrabold text-white">0</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex items-center gap-4 hover:bg-white/15 transition">
+                            <div class="w-14 h-14 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl flex-shrink-0">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-slate-300 font-medium">Aktiviti Telah Selesai</p>
+                                <p id="stat-completed" class="text-3xl font-extrabold text-white">0</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex items-center gap-4 hover:bg-white/15 transition">
+                            <div class="w-14 h-14 rounded-xl bg-ocean-600/30 text-ocean-500 flex items-center justify-center text-2xl flex-shrink-0">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-slate-300 font-medium">Jumlah Keseluruhan</p>
+                                <p id="stat-total" class="text-3xl font-extrabold text-white">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+
+                <!-- 1. AKTIVITI TERDEKAT (SPOTLIGHT CARD + COUNTDOWN MASA NYATA) -->
+                <div id="spotlight-container"></div>
+
+                <!-- 2. VISUAL KALENDAR INTERAKTIF & GARIS MASA (TIMELINE) -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-navy-900 flex items-center gap-2.5">
+                                <span class="w-2 h-8 rounded-full bg-gradient-to-b from-royal-700 to-gold-500 inline-block"></span>
+                                Visual Kalendar & Garis Masa
+                            </h2>
+                            <p class="text-sm text-slate-500 mt-1">Lihat tarikh program yang dihighlight secara interaktif atau ikuti garis masa kronologi sesi 26/27.</p>
+                        </div>
+                        <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl self-start sm:self-auto">
+                            <button onclick="switchVisualTab('calendar')" id="tab-visual-calendar" class="px-4 py-2 rounded-xl text-sm font-bold transition-all bg-royal-900 text-white shadow">
+                                <i class="fa-solid fa-calendar mr-1.5"></i>Kalendar Interaktif
+                            </button>
+                            <button onclick="switchVisualTab('timeline')" id="tab-visual-timeline" class="px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-navy-900">
+                                <i class="fa-solid fa-timeline mr-1.5"></i>Garis Masa (Timeline)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Kalendar Interaktif -->
+                    <div id="visual-calendar-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 xl:col-span-8 bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200/70">
+                            <div class="flex items-center justify-between mb-5">
+                                <button onclick="changeCalendarMonth(-1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:bg-royal-900 hover:text-white transition flex items-center justify-center shadow-sm" aria-label="Bulan Sebelumnya">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <h3 id="calendar-month-label" class="text-lg sm:text-xl font-extrabold text-navy-900">Disember 2026</h3>
+                                <button onclick="changeCalendarMonth(1)" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:bg-royal-900 hover:text-white transition flex items-center justify-center shadow-sm" aria-label="Bulan Seterusnya">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-500 uppercase mb-2">
+                                <div class="py-2">Ahd</div>
+                                <div class="py-2">Isn</div>
+                                <div class="py-2">Sel</div>
+                                <div class="py-2">Rab</div>
+                                <div class="py-2">Kha</div>
+                                <div class="py-2">Jum</div>
+                                <div class="py-2">Sab</div>
+                            </div>
+
+                            <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+
+                            <div class="flex flex-wrap items-center gap-4 mt-5 pt-4 border-t border-slate-200 text-xs font-semibold text-slate-600">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-gold-500 inline-block"></span> Akan Datang
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Telah Selesai
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full border-2 border-royal-700 inline-block"></span> Tarikh Dipilih
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel Butiran Tarikh Dipilih -->
+                        <div class="lg:col-span-5 xl:col-span-4 bg-gradient-to-br from-navy-900 to-royal-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col">
+                            <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-4">
+                                <div>
+                                    <span class="text-xs uppercase tracking-wider text-gold-400 font-bold">Butiran Program</span>
+                                    <h4 id="selected-date-label" class="text-lg font-bold mt-0.5">Pilih tarikh bertanda</h4>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-gold-400">
+                                    <i class="fa-solid fa-calendar-day"></i>
+                                </div>
+                            </div>
+                            <div id="calendar-day-events" class="space-y-3 flex-grow overflow-y-auto max-h-80 pr-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Garis Masa (Timeline) -->
+                    <div id="visual-timeline-panel" class="hidden">
+                        <div id="timeline-container" class="relative border-l-4 border-royal-700/25 ml-4 sm:ml-6 space-y-6 py-2"></div>
+                    </div>
+                </div>
+
+                <!-- 3. SENARAI KESEMUA AKTIVITI DIKATEGORIKAN MENGIKUT BULAN -->
+                <div>
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 flex items-center gap-2.5">
+                                <span class="w-2 h-8 rounded-full bg-gradient-to-b from-royal-700 to-gold-500 inline-block"></span>
+                                Senarai Kesemua Aktiviti
+                            </h2>
+                            <p class="text-sm text-slate-500 mt-1">Dikategorikan mengikut bulan. Klik mana-mana kad untuk paparan butiran penuh.</p>
+                        </div>
+
+                        <!-- Bar Carian, Penapis Bulan & Penapis Status -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:w-auto">
+                            <div class="relative sm:w-56">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="text" id="search-activity" oninput="renderAllActivitiesByMonth()" placeholder="Cari aktiviti..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-royal-700 outline-none shadow-sm">
+                            </div>
+                            <select id="filter-month" onchange="renderAllActivitiesByMonth()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-royal-700 outline-none shadow-sm">
+                                <option value="ALL">Semua Bulan</option>
+                            </select>
+                            <select id="filter-status" onchange="renderAllActivitiesByMonth()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-navy-900 focus:ring-2 focus:ring-royal-700 outline-none shadow-sm">
+                                <option value="ALL">Semua Status</option>
+                                <option value="Akan Datang">Akan Datang</option>
+                                <option value="Telah Selesai">Telah Selesai</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="activities-by-month-container" class="space-y-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PAPARAN 2: HALAMAN AKTIVITI SELESAI                               -->
+        <!-- ================================================================= -->
+        <section id="view-selesai" class="hidden fade-in">
+            <div class="bg-gradient-to-r from-navy-900 via-royal-900 to-emerald-900 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold mb-3">
+                            <i class="fa-solid fa-award mr-1"></i> Arkib Pencapaian Sesi 2026/2027
+                        </span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold">Aktiviti Telah Selesai</h1>
+                        <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-2xl">
+                            Rekod rasmi kesemua program dan inisiatif JPKK yang telah berjaya dilaksanakan sepanjang sesi 2026/2027.
+                        </p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-6 py-4 text-center min-w-[190px]">
+                        <p class="text-xs text-emerald-300 font-semibold uppercase tracking-wider">Jumlah Selesai</p>
+                        <p id="completed-page-count" class="text-4xl font-extrabold text-white mt-1">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                <!-- Bar Carian Arkib -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p class="text-sm font-semibold text-slate-600">Menampilkan semua aktiviti berstatus <span class="text-emerald-700 font-bold">Telah Selesai</span> mengikut bulan.</p>
+                    <div class="relative w-full sm:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="search-completed" oninput="renderCompletedView()" placeholder="Cari dalam arkib selesai..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-emerald-600 outline-none shadow-sm">
+                    </div>
+                </div>
+
+                <div id="completed-activities-container" class="space-y-10"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PAPARAN 3: HALAMAN TENTANG KAMI + CAROUSELL AHLI PASUKAN          -->
+        <!-- ================================================================= -->
+        <section id="view-tentang" class="hidden fade-in">
+            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-royal-900 text-white py-12 lg:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <div class="inline-flex items-center justify-center bg-white/95 px-5 py-3 rounded-2xl shadow-xl border-2 border-gold-400/50 mb-5">
+                        <img src="LOGO JPKK_2.png" alt="Logo Rasmi JPKK" class="jpkk-logo-img h-14 sm:h-16 w-auto object-contain" onerror="handleLogoFallback(this)">
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold">Tentang <span class="text-gold-400">JPKK</span></h1>
+                    <p class="jpkk-slogan-text text-gold-300 italic font-bold text-base sm:text-lg mt-3">
+                        "Sinergi Aspirasi, Manifestasi Progresif"
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+                <!-- Pengenalan, Visi & Misi -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-12 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-royal-900 text-gold-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <h2 class="text-2xl font-extrabold text-navy-900">Pengenalan JPKK</h2>
+                        </div>
+                        <p id="about-intro-text" class="text-slate-600 leading-relaxed text-base sm:text-lg"></p>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-gradient-to-br from-navy-900 to-royal-900 text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+                        <i class="fa-solid fa-eye absolute -right-4 -bottom-4 text-8xl text-white/5"></i>
+                        <div class="flex items-center gap-3 mb-4 relative">
+                            <div class="w-12 h-12 rounded-2xl bg-gold-500 text-navy-950 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <h2 class="text-2xl font-extrabold">Visi Kami</h2>
+                        </div>
+                        <p id="about-vision-text" class="text-slate-200 leading-relaxed text-base relative"></p>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-gold-500/30 relative overflow-hidden">
+                        <i class="fa-solid fa-bullseye absolute -right-4 -bottom-4 text-8xl text-gold-500/5"></i>
+                        <div class="flex items-center gap-3 mb-4 relative">
+                            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <h2 class="text-2xl font-extrabold text-navy-900">Misi Kami</h2>
+                        </div>
+                        <p id="about-mission-text" class="text-slate-600 leading-relaxed text-base relative whitespace-pre-line"></p>
+                    </div>
+                </div>
+
+                <!-- CAROUSELL AHLI PASUKAN -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm border border-slate-200/80">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-royal-700">Barisan Kepimpinan Sesi 2026/2027</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Ahli Pasukan JPKK</h2>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="toggleCarouselAutoplay()" id="btn-autoplay" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-navy-900 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-pause text-gold-600"></i> <span>Auto-Play: Aktif</span>
+                            </button>
+                            <div class="flex items-center gap-2">
+                                <button onclick="moveCarousel(-1)" class="w-10 h-10 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white transition flex items-center justify-center shadow" aria-label="Sebelum">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <button onclick="moveCarousel(1)" class="w-10 h-10 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white transition flex items-center justify-center shadow" aria-label="Seterusnya">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-hidden">
+                        <div id="team-carousel-track" class="flex transition-transform duration-500 ease-out"></div>
+                    </div>
+
+                    <div id="team-carousel-dots" class="flex items-center justify-center gap-2 mt-8"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PAPARAN 4: DASHBOARD ADMIN (3 TAB PENGURUSAN)                     -->
+        <!-- ================================================================= -->
+        <section id="view-admin" class="hidden fade-in">
+            <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-royal-900 text-white border-b border-gold-500/30 py-8">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold">
+                                <i class="fa-solid fa-shield-halved"></i> Mod Pentadbir Aktif
+                            </span>
+                            <span id="admin-logged-email" class="text-xs text-slate-300 bg-white/10 px-3 py-1 rounded-full"></span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold">Panel Pengurusan Admin JPKK</h1>
+                        <p class="text-slate-300 text-sm mt-1">Urus takwim aktiviti, maklumat Tentang Kami, ahli pasukan, logo rasmi, media sosial, dan akaun admin.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="switchView('takwim')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-navy-950 hover:bg-slate-100 transition flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Lihat Paparan Umum
+                        </button>
+                        <button onclick="handleAdminLogout()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-right-from-bracket"></i> Log Keluar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <!-- 3 Tab Pengurusan Admin -->
+                <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-200 pb-4">
+                    <button onclick="switchAdminTab('activities')" id="admin-tab-activities" class="px-5 py-3 rounded-xl text-sm font-bold bg-royal-900 text-white shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-plus"></i> 1. Pengurusan Aktiviti
+                    </button>
+                    <button onclick="switchAdminTab('about')" id="admin-tab-about" class="px-5 py-3 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+                        <i class="fa-solid fa-users-gear"></i> 2. Tentang Kami & Pasukan
+                    </button>
+                    <button onclick="switchAdminTab('settings')" id="admin-tab-settings" class="px-5 py-3 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+                        <i class="fa-solid fa-sliders"></i> 3. Logo, Media Sosial & Akaun Admin
+                    </button>
+                </div>
+
+                <!-- TAB ADMIN 1: PENGURUSAN AKTIVITI -->
+                <div id="admin-panel-activities" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 sticky top-24">
+                            <div class="flex items-center justify-between mb-5">
+                                <h2 id="activity-form-title" class="text-xl font-extrabold text-navy-900">Tambah Aktiviti Baharu</h2>
+                                <button onclick="resetActivityForm()" id="btn-cancel-activity-edit" class="hidden text-xs font-bold text-rose-600 hover:underline">Batal Edit</button>
+                            </div>
+
+                            <form id="activity-form" onsubmit="handleActivitySubmit(event)" class="space-y-4">
+                                <input type="hidden" id="act-id">
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tajuk Program *</label>
+                                    <input type="text" id="act-title" required placeholder="Contoh: Malam Kebudayaan Kolej" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tarikh Program *</label>
+                                        <input type="date" id="act-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Masa Program *</label>
+                                        <input type="text" id="act-time" required placeholder="8:00 Malam" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Lokasi / Tempat *</label>
+                                        <input type="text" id="act-location" required placeholder="Dewan Utama Kolej" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Biro / Kategori *</label>
+                                        <input type="text" id="act-biro" required placeholder="Biro Kebajikan" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Status Program *</label>
+                                    <select id="act-status" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-royal-700 outline-none">
+                                        <option value="Akan Datang">Akan Datang</option>
+                                        <option value="Telah Selesai">Telah Selesai</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Deskripsi Program *</label>
+                                    <textarea id="act-desc" rows="3" required placeholder="Huraian ringkas objektif dan pengisian program..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none"></textarea>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                    <label class="block text-xs font-bold text-navy-900 uppercase">Gambar / Poster Program</label>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Muat Naik Fail Imej (JPG/PNG)</label>
+                                        <input type="file" id="act-image-file" accept="image/*" onchange="handleImageUpload(this, 'act-image-url', 'act-image-preview')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-royal-900 file:text-white hover:file:bg-royal-800">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">ATAU Masukkan URL Gambar</label>
+                                        <input type="text" id="act-image-url" oninput="updateImagePreview(this.value, 'act-image-preview')" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
+                                    </div>
+                                    <div id="act-image-preview-wrap" class="hidden">
+                                        <img id="act-image-preview" src="" alt="Pratonton" class="w-full h-36 object-cover rounded-xl border border-slate-200">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-navy-900 to-royal-900 hover:from-gold-500 hover:to-gold-600 hover:text-navy-950 text-white font-bold text-sm shadow-md transition-all">
+                                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> <span id="act-submit-label">Simpan Aktiviti</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                            <div class="flex items-center justify-between mb-5">
+                                <h2 class="text-xl font-extrabold text-navy-900">Senarai Aktiviti (<span id="admin-act-count">0</span>)</h2>
+                                <span class="text-xs text-slate-500">Disusun mengikut tarikh</span>
+                            </div>
+                            <div id="admin-activities-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB ADMIN 2: TENTANG KAMI & AHLI PASUKAN -->
+                <div id="admin-panel-about" class="hidden space-y-8">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                        <h2 class="text-xl font-extrabold text-navy-900 mb-5 flex items-center gap-2">
+                            <i class="fa-solid fa-file-pen text-gold-600"></i> Kemas Kini Slogan & Maklumat Tentang Kami
+                        </h2>
+                        <form onsubmit="handleAboutSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Slogan Rasmi Organisasi</label>
+                                <input type="text" id="admin-about-slogan" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-royal-700 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pengenalan JPKK</label>
+                                <textarea id="admin-about-intro" rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none"></textarea>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Visi</label>
+                                    <textarea id="admin-about-vision" rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Misi</label>
+                                    <textarea id="admin-about-mission" rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none"></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition">
+                                <i class="fa-solid fa-check mr-1.5"></i> Simpan Maklumat Tentang Kami
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <div class="lg:col-span-5">
+                            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                                <div class="flex items-center justify-between mb-5">
+                                    <h2 id="team-form-title" class="text-xl font-extrabold text-navy-900">Tambah Ahli Pasukan</h2>
+                                    <button onclick="resetTeamForm()" id="btn-cancel-team-edit" class="hidden text-xs font-bold text-rose-600 hover:underline">Batal Edit</button>
+                                </div>
+
+                                <form id="team-form" onsubmit="handleTeamSubmit(event)" class="space-y-4">
+                                    <input type="hidden" id="team-id">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Penuh *</label>
+                                        <input type="text" id="team-name" required placeholder="Muhammad Amirul Hakim" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jawatan *</label>
+                                        <input type="text" id="team-role" required placeholder="Yang Dipertua (YDP)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Biro / Portfolio *</label>
+                                        <input type="text" id="team-biro" required placeholder="Majlis Tertinggi" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ringkasan / Motto *</label>
+                                        <input type="text" id="team-motto" required placeholder="Memimpin dengan integriti dan empati." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                        <label class="block text-xs font-bold text-navy-900 uppercase">Gambar Profil Ahli</label>
+                                        <input type="file" id="team-image-file" accept="image/*" onchange="handleImageUpload(this, 'team-image-url', 'team-image-preview')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-royal-900 file:text-white">
+                                        <input type="text" id="team-image-url" oninput="updateImagePreview(this.value, 'team-image-preview')" placeholder="ATAU masukkan URL gambar..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
+                                        <div id="team-image-preview-wrap" class="hidden">
+                                            <img id="team-image-preview" src="" alt="Pratonton Ahli" class="w-20 h-20 object-cover rounded-full border-2 border-gold-500 mx-auto">
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="w-full py-3 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition">
+                                        <i class="fa-solid fa-user-plus mr-1.5"></i> <span id="team-submit-label">Simpan Ahli Pasukan</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7">
+                            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                                <h2 class="text-xl font-extrabold text-navy-900 mb-5">Senarai Ahli Pasukan (<span id="admin-team-count">0</span>)</h2>
+                                <div id="admin-team-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB ADMIN 3: TETAPAN LOGO, MEDIA SOSIAL & AKAUN ADMIN -->
+                <div id="admin-panel-settings" class="hidden space-y-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Tetapan Logo Organisasi -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                            <h2 class="text-xl font-extrabold text-navy-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-image text-gold-600"></i> Tetapan Logo Organisasi
+                            </h2>
+                            <p class="text-xs text-slate-500 mb-5">Muat naik fail <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">LOGO JPKK_2.png</code> terus dari komputer anda. Logo akan disimpan dalam pelayar dan dikemas kini serta-merta di Navbar, Hero, Tentang Kami, Modal Log Masuk, dan Footer.</p>
+
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col items-center justify-center mb-5">
+                                <img id="admin-logo-preview" src="LOGO JPKK_2.png" alt="Pratonton Logo JPKK" class="jpkk-logo-img h-24 w-auto object-contain mb-3" onerror="handleLogoFallback(this)">
+                                <span id="admin-logo-status" class="text-xs font-semibold text-slate-500">Menggunakan fail lalai: LOGO JPKK_2.png</span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <input type="file" id="admin-logo-file" accept="image/png, image/jpeg, image/webp, image/svg+xml" onchange="handleLogoUpload(this)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-royal-900 file:text-white hover:file:bg-royal-800">
+                                <button onclick="resetLogoToDefault()" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+                                    <i class="fa-solid fa-rotate-left mr-1.5"></i> Set Semula ke Fail Lalai (LOGO JPKK_2.png)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tetapan Pautan 6 Media Sosial -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                            <h2 class="text-xl font-extrabold text-navy-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-share-nodes text-gold-600"></i> Pautan Media Sosial Rasmi
+                            </h2>
+                            <p class="text-xs text-slate-500 mb-5">Kemas kini URL saluran rasmi JPKK yang dipaparkan di bahagian Footer.</p>
+
+                            <form onsubmit="handleSocialSubmit(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Channel</label>
+                                    <input type="url" id="soc-whatsapp" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Telegram Channel</label>
+                                    <input type="url" id="soc-telegram" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Instagram</label>
+                                    <input type="url" id="soc-instagram" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Facebook</label>
+                                    <input type="url" id="soc-facebook" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">TikTok</label>
+                                    <input type="url" id="soc-tiktok" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">YouTube</label>
+                                    <input type="url" id="soc-youtube" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
+                                </div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition mt-2">
+                                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Pautan Media Sosial
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Pengurusan Akaun Admin & Set Semula Data -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                            <div>
+                                <h2 class="text-xl font-extrabold text-navy-900 mb-1 flex items-center gap-2">
+                                    <i class="fa-solid fa-user-lock text-gold-600"></i> Pengurusan Akaun Admin
+                                </h2>
+                                <p class="text-xs text-slate-500">Akaun lalai sistem: <strong class="text-navy-900">S78810@ocean.umt.edu.my</strong></p>
+                            </div>
+
+                            <div>
+                                <h3 class="text-xs font-bold uppercase text-slate-500 mb-2">Senarai Admin Berdaftar</h3>
+                                <div id="admin-accounts-list" class="space-y-2"></div>
+                            </div>
+
+                            <form onsubmit="handleChangePassword(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                <h3 class="text-xs font-bold uppercase text-navy-900">Tukar Kata Laluan Akaun Semasa</h3>
+                                <input type="password" id="new-admin-password" required minlength="6" placeholder="Kata laluan baharu (min 6 aksara)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-royal-700">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-white text-xs font-bold transition">
+                                    Kemas Kini Kata Laluan
+                                </button>
+                            </form>
+
+                            <form onsubmit="handleAddAdmin(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                <h3 class="text-xs font-bold uppercase text-navy-900">Tambah Akaun Admin Tambahan</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <input type="email" id="add-admin-email" required placeholder="emel@ocean.umt.edu.my" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-royal-700">
+                                    <input type="password" id="add-admin-pass" required minlength="6" placeholder="Kata laluan" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-royal-700">
+                                </div>
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs font-bold transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> Tambah Admin
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="bg-rose-50/70 rounded-3xl p-6 sm:p-8 border border-rose-200 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-4">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                </div>
+                                <h2 class="text-xl font-extrabold text-rose-900 mb-2">Set Semula Data Asal</h2>
+                                <p class="text-sm text-rose-800/80 leading-relaxed">
+                                    Tindakan ini akan memadam semua perubahan tempatan dan mengembalikan takwim aktiviti, maklumat Tentang Kami, ahli pasukan, logo lalai, pautan media sosial, serta akaun admin lalai (<code class="font-bold">S78810@ocean.umt.edu.my</code>) kepada tetapan asal Sesi 2026/2027.
+                                </p>
+                            </div>
+                            <button onclick="openResetConfirmModal()" class="mt-6 w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow transition">
+                                <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Set Semula Semua Data Asal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER RASMI JPKK                                                     -->
+    <!-- ===================================================================== -->
+    <footer class="bg-navy-950 text-slate-300 border-t-4 border-gold-500 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+                <!-- Kolum 1: Logo, Nama & Slogan -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-white p-1.5 flex items-center justify-center flex-shrink-0 shadow">
+                            <img src="LOGO JPKK_2.png" alt="Logo JPKK" class="jpkk-logo-img w-full h-full object-contain" onerror="handleLogoFallback(this)">
+                        </div>
+                        <div>
+                            <h3 class="text-white font-extrabold text-base sm:text-lg leading-tight">Jawatankuasa Perwakilan Kolej Kediaman (JPKK)</h3>
+                            <p class="jpkk-slogan-text text-xs text-gold-400 font-bold italic mt-1">Sinergi Aspirasi, Manifestasi Progresif</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Portal rasmi takwim aktiviti dan maklumat korporat JPKK Sesi 2026/2027. Komited membina komuniti kolej kediaman yang harmoni, aktif, dan progresif.
+                    </p>
+                </div>
+
+                <!-- Kolum 2: Menu Navigasi Pantas -->
+                <div class="md:col-span-3">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Menu Pantas</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <button onclick="switchView('takwim')" class="hover:text-gold-400 transition flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-right text-[10px] text-gold-500"></i> Takwim Utama
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="switchView('selesai')" class="hover:text-gold-400 transition flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-right text-[10px] text-gold-500"></i> Aktiviti Selesai
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="switchView('tentang')" class="hover:text-gold-400 transition flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-right text-[10px] text-gold-500"></i> Tentang Kami
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="handleAdminButtonClick()" class="hover:text-gold-400 transition flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-right text-[10px] text-gold-500"></i> Paparan Admin
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolum 3: Semua 6 Pautan Sosial Media dengan Ikon SVG -->
+                <div class="md:col-span-4">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Saluran Media Sosial Rasmi</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        <a id="footer-link-whatsapp" href="https://whatsapp.com/channel" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-emerald-600 text-white text-xs font-semibold transition">
+                            <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.765.461 3.489 1.337 5.012L2 22l5.101-1.337a9.96 9.96 0 0 0 4.93 1.305h.004c5.522 0 10.015-4.492 10.015-10.015C22.05 6.492 17.554 2 12.031 2zm5.828 14.234c-.246.693-1.434 1.326-1.984 1.409-.506.077-1.158.109-1.871-.118-.434-.138-.993-.323-1.706-.631-3.003-1.297-4.964-4.335-5.114-4.535-.15-.2-1.221-1.624-1.221-3.099 0-1.474.773-2.199 1.047-2.499.274-.3.599-.375.799-.375.2 0 .399.002.574.011.184.009.431-.07.674.514.249.6.849 2.074.924 2.224.075.15.125.325.025.525-.1.2-.15.325-.3.499-.15.175-.314.391-.449.525-.15.15-.306.312-.131.612.175.3.777 1.281 1.668 2.075 1.147 1.022 2.114 1.339 2.414 1.489.3.15.474.125.649-.075.175-.2.749-.874.949-1.174.2-.3.399-.25.674-.15.274.1 1.747.824 2.047.974.3.15.499.225.574.35.075.125.075.724-.171 1.417z"/></svg>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a id="footer-link-telegram" href="https://t.me" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-ocean-600 text-white text-xs font-semibold transition">
+                            <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                            <span>Telegram</span>
+                        </a>
+                        <a id="footer-link-instagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-pink-600 text-white text-xs font-semibold transition">
+                            <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                            <span>Instagram</span>
+                        </a>
+                        <a id="footer-link-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-blue-600 text-white text-xs font-semibold transition">
+                            <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+                            <span>Facebook</span>
+                        </a>
+                        <a id="footer-link-tiktok" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-slate-800 border border-white/10 text-white text-xs font-semibold transition">
+                            <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            <span>TikTok</span>
+                        </a>
+                        <a id="footer-link-youtube" href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-red-600 text-white text-xs font-semibold transition">
+                            <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            <span>YouTube</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <p>&copy; 2026/2027 Jawatankuasa Perwakilan Kolej Kediaman (JPKK). Hak Cipta Terpelihara.</p>
+                <p class="jpkk-slogan-text text-gold-400/80 italic">Sinergi Aspirasi, Manifestasi Progresif</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL LOG MASUK ADMIN                                                 -->
+    <!-- ===================================================================== -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl fade-in relative">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200 mb-3">
+                    <img src="LOGO JPKK_2.png" alt="Logo JPKK" class="jpkk-logo-img h-14 w-auto object-contain" onerror="handleLogoFallback(this)">
+                </div>
+                <h2 class="text-2xl font-extrabold text-navy-900">Log Masuk Admin JPKK</h2>
+                <p class="text-xs text-slate-500 mt-1">Masukkan emel dan kata laluan pentadbir untuk mengurus takwim.</p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Emel Pentadbir</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="email" id="login-email" required placeholder="S78810@ocean.umt.edu.my" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kata Laluan</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="password" id="login-password" required placeholder="Masukkan kata laluan" class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 p-1" aria-label="Tunjuk/Sembunyi Kata Laluan">
+                            <i id="login-eye-icon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="login-error-msg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>Emel atau kata laluan tidak sah. Sila cuba lagi.</span>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-navy-900 to-royal-900 hover:from-gold-500 hover:to-gold-600 hover:text-navy-950 text-white font-bold text-sm shadow-md transition-all">
+                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Log Masuk ke Panel Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL BUTIRAN PENUH AKTIVITI                                          -->
+    <!-- ===================================================================== -->
+    <div id="activity-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl fade-in relative">
+            <button onclick="closeActivityModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-navy-950/70 hover:bg-navy-950 text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="activity-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL PENGESAHAN (GANTI CONFIRM() PELAYAR)                            -->
+    <!-- ===================================================================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-modal-title" class="text-xl font-extrabold text-navy-900">Sahkan Tindakan</h3>
+            <p id="confirm-modal-msg" class="text-sm text-slate-600 mt-2 leading-relaxed">Adakah anda pasti mahu meneruskan?</p>
+            <div class="flex items-center justify-end gap-3 mt-6">
+                <button onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+                <button id="confirm-modal-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 transition">Ya, Teruskan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFIKASI TOAST                                                      -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- SKRIP JAVASCRIPT UTAMA                                                -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ===================================================================
+           1. KONSTANTA, RANTAIAN FALLBACK LOGO SVG & DATA SAMPEL (2026/2027)
+           =================================================================== */
+        const STORAGE_KEYS = {
+            ACTIVITIES: 'jpkk_2627_activities_v3',
+            ABOUT: 'jpkk_2627_about_v3',
+            TEAM: 'jpkk_2627_team_v3',
+            LOGO: 'jpkk_2627_logo_v3',
+            SOCIALS: 'jpkk_2627_socials_v3',
+            ADMINS: 'jpkk_2627_admins_v3',
+            SESSION: 'jpkk_2627_admin_session_v3'
+        };
+
+        const DEFAULT_LOGO_PRIMARY = 'LOGO JPKK_2.png';
+        const DEFAULT_LOGO_SECONDARY = 'LOGO JPKK.png';
+
+        // SVG Emblem Rasmi JPKK (Ungu Diraja, Biru Laut & Emas) sebagai fallback terakhir
+        const FALLBACK_LOGO_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 72" fill="none">
+                <polygon points="36,4 64,20 64,52 36,68 8,52 8,20" fill="#f1f5f9" stroke="#d97706" stroke-width="2.5"/>
+                <rect x="16" y="34" width="7" height="20" rx="3.5" fill="#f59e0b"/>
+                <path d="M26 20 L35 15 L35 56 C35 58 26 58 26 54 Z" fill="#0284c7"/>
+                <rect x="38" y="25" width="14" height="31" rx="3" fill="#0f172a"/>
+                <rect x="54" y="38" width="5" height="14" rx="2.5" fill="#6d28d9"/>
+                <text x="45" y="40" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="5.5">JPKK</text>
+                <text x="76" y="42" fill="#0f172a" font-family="Georgia, serif" font-weight="900" font-size="34" letter-spacing="1">JPKK</text>
+                <text x="77" y="57" fill="#4c1d95" font-family="Arial, sans-serif" font-weight="700" font-size="8.5" letter-spacing="0.4">JAWATANKUASA PERWAKILAN KOLEJ KEDIAMAN</text>
+            </svg>`
+        );
+
+        const MALAY_MONTHS = [
+            'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+            'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+        ];
+
+        const DEFAULT_ADMINS = [
+            { email: 'S78810@ocean.umt.edu.my', password: 'Mediacakna01', isDefault: true }
+        ];
+
+        const DEFAULT_SOCIALS = {
+            whatsapp: 'https://whatsapp.com/channel',
+            telegram: 'https://t.me',
+            instagram: 'https://instagram.com',
+            facebook: 'https://facebook.com',
+            tiktok: 'https://tiktok.com',
+            youtube: 'https://youtube.com'
+        };
+
+        const DEFAULT_ACTIVITIES = [
+            {
+                id: 'act-1',
+                title: 'Minggu Mesra Penghuni & Orientasi Kolej',
+                date: '2026-10-12',
+                time: '8:30 Pagi - 5:00 Petang',
+                location: 'Dewan Besar Kolej Kediaman',
+                biro: 'Majlis Tertinggi & Biro Kebajikan',
+                status: 'Telah Selesai',
+                description: 'Program suaikenal khas bagi menyambut pelajar baharu sesi 2026/2027, taklimat peraturan kolej, serta sesi ramah mesra bersama barisan Felo dan JPKK.',
+                image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'act-2',
+                title: 'Gotong-Royong Perdana Kolej Lestari',
+                date: '2026-11-07',
+                time: '8:00 Pagi - 12:30 Tengah Hari',
+                location: 'Perkarangan Blok A hingga Blok D',
+                biro: 'Biro Kebajikan & Keceriaan',
+                status: 'Telah Selesai',
+                description: 'Inisiatif membersihkan kawasan kediaman, penanaman pokok hiasan, dan pertandingan kebersihan aras bagi memupuk kesedaran kelestarian alam sekitar.',
+                image: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'act-3',
+                title: 'Forum Perdana: Mahasiswa Berintegriti',
+                date: '2026-11-24',
+                time: '8:30 Malam - 10:45 Malam',
+                location: 'Surau Al-Hidayah Kolej Kediaman',
+                biro: 'Biro Kerohanian & Sahsiah',
+                status: 'Telah Selesai',
+                description: 'Wacana ilmu bersama panel jemputan membincangkan peranan mahasiswa dalam mengimbangi kecemerlangan akademik, kepimpinan, dan nilai murni.',
+                image: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'act-4',
+                title: 'Kejohanan E-Sukan & Futsal Antara Blok',
+                date: '2026-12-12',
+                time: '8:00 Pagi - 6:00 Petang',
+                location: 'Gelanggang Futsal & Bilik Aktiviti',
+                biro: 'Biro Sukan & Rekreasi',
+                status: 'Telah Selesai',
+                description: 'Pertandingan persahabatan futsal dan kejohanan e-sukan (MLBB & FIFA) bagi mencungkil bakat sukan serta mengeratkan ukhuwah antara penghuni blok.',
+                image: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'act-5',
+                title: 'Malam Ambang Tahun Baharu & Doa Selamat',
+                date: '2026-12-31',
+                time: '8:00 Malam - 11:30 Malam',
+                location: 'Dataran Utama Kolej Kediaman',
+                biro: 'Biro Kerohanian & Majlis Tertinggi',
+                status: 'Akan Datang',
+                description: 'Majlis bacaan Yaasin, doa selamat, serta sesi refleksi azam baharu warga kolej kediaman sempena menyambut kedatangan tahun 2027.',
+                image: 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'act-6',
+                title: 'Bengkel Pengurusan Kewangan & Kerjaya Siswa',
+                date: '2027-01-18',
+                time: '9:00 Pagi - 1:00 Petang',
+                location: 'Bilik Seminar Utama Kolej',
+                biro: 'Biro Akademik & Keusahawanan',
+                status: 'Akan Datang',
+                description: 'Bengkel interaktif mengenai literasi kewangan mahasiswa, penyediaan resume profesional, dan simulasi temuduga bersama pakar industri.',
+                image: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'act-7',
+                title: 'Larian Amal Neon JPKK 5KM (Kolej Run)',
+                date: '2027-02-14',
+                time: '7:30 Malam - 10:30 Malam',
+                location: 'Dataran Kolej Kediaman',
+                biro: 'Biro Sukan & Rekreasi',
+                status: 'Akan Datang',
+                description: 'Acara larian malam bertemakan neon sejauh 5 kilometer bagi mengumpul dana Tabung Kebajikan Pelajar serta mempromosikan gaya hidup sihat.',
+                image: 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'act-8',
+                title: 'Karnival Keusahawanan & Jualan Makanan',
+                date: '2027-03-20',
+                time: '10:00 Pagi - 10:00 Malam',
+                location: 'Tapak Parkir Utama Kolej',
+                biro: 'Biro Ekonomi & Keusahawanan',
+                status: 'Akan Datang',
+                description: 'Himpunan lebih 30 gerai jualan makanan, produk kreatif mahasiswa, persembahan busking akustik, dan cabutan bertuah untuk semua warga kampus.',
+                image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'act-9',
+                title: 'Program Khidmat Komuniti & Pemuliharaan Pantai',
+                date: '2027-04-10',
+                time: '7:30 Pagi - 1:00 Petang',
+                location: 'Pantai Tok Jembal, Kuala Terengganu',
+                biro: 'Biro Kebajikan & Kerohanian',
+                status: 'Akan Datang',
+                description: 'Program kesukarelawanan mahasiswa bersama komuniti setempat bagi membersihkan pesisir pantai dan memupuk kesedaran pemuliharaan marin.',
+                image: 'https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'act-10',
+                title: 'Malam Anugerah & Apresiasi Kolej (MAAK 26/27)',
+                date: '2027-05-08',
+                time: '8:00 Malam - 11:30 Malam',
+                location: 'Dewan Canselor Utama',
+                biro: 'Majlis Tertinggi JPKK',
+                status: 'Akan Datang',
+                description: 'Majlis makan malam gilang-gemilang bagi meraikan pencapaian cemerlang penghuni kolej dalam bidang akademik, sukan, kepimpinan, dan kesukarelawanan.',
+                image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        const DEFAULT_ABOUT = {
+            slogan: 'Sinergi Aspirasi, Manifestasi Progresif',
+            intro: 'Jawatankuasa Perwakilan Kolej Kediaman (JPKK) Sesi 2026/2027 merupakan badan kepimpinan pelajar rasmi yang menjadi jambatan penghubung antara penghuni kolej kediaman dengan pihak pengurusan kolej. Berteraskan slogan "Sinergi Aspirasi, Manifestasi Progresif", kami komited merancang dan melaksanakan pelbagai aktiviti pembangunan holistik merangkumi kebajikan, akademik, sukan, kerohanian, dan keusahawanan.',
+            vision: 'Menjadikan Kolej Kediaman sebagai sebuah komuniti mahasiswa yang unggul, harmoni, progresif, dan melahirkan pemimpin masa depan yang berdaya saing serta berintegriti tinggi.',
+            mission: '1. Memperkasakan kebajikan dan keselesaan penghuni kolej secara menyeluruh.\n2. Menganjurkan program berimpak tinggi yang membina sahsiah, kepimpinan, dan kemahiran insaniah.\n3. Memupuk semangat kekitaan, perpaduan, dan budaya hidup sihat dalam kalangan warga kolej.'
+        };
+
+        function createInitialAvatarSvg(initials, bgHex = '#4c1d95') {
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+                    <rect width="120" height="120" rx="60" fill="${bgHex}"/>
+                    <text x="60" y="72" text-anchor="middle" fill="#fbbf24" font-family="Arial, sans-serif" font-weight="800" font-size="40">${initials}</text>
+                </svg>`
+            );
+        }
+
+        const DEFAULT_TEAM = [
+            {
+                id: 'tm-1',
+                name: 'Muhammad Amirul Hakim',
+                role: 'Yang Dipertua (YDP)',
+                biro: 'Majlis Tertinggi',
+                motto: 'Kepimpinan adalah amanah, khidmat adalah keutamaan.',
+                image: createInitialAvatarSvg('AH', '#0f172a')
+            },
+            {
+                id: 'tm-2',
+                name: 'Nurul Izzah Syahirah',
+                role: 'Timbalan Yang Dipertua',
+                biro: 'Majlis Tertinggi',
+                motto: 'Bersama membina komuniti kolej yang sejahtera.',
+                image: createInitialAvatarSvg('NI', '#4c1d95')
+            },
+            {
+                id: 'tm-3',
+                name: 'Ahmad Danial Iskandar',
+                role: 'Setiausaha Agung',
+                biro: 'Sekretariat & Pentadbiran',
+                motto: 'Pengurusan sistematik pemacu kejayaan organisasi.',
+                image: createInitialAvatarSvg('AD', '#0284c7')
+            },
+            {
+                id: 'tm-4',
+                name: 'Siti Aisyah Humaira',
+                role: 'Bendahari Kehormat',
+                biro: 'Kewangan & Aset',
+                motto: 'Telus, berhemah, dan berintegriti dalam setiap urusan.',
+                image: createInitialAvatarSvg('SA', '#1e1b4b')
+            },
+            {
+                id: 'tm-5',
+                name: 'Nur Syafiqah Liyana',
+                role: 'Exco Multimedia & Publisiti',
+                biro: 'Biro Media & Publisiti',
+                motto: 'Kreativiti visual menghubungkan setiap warga kolej.',
+                image: createInitialAvatarSvg('NS', '#6d28d9')
+            },
+            {
+                id: 'tm-6',
+                name: 'Mohd Farhan Zulkifli',
+                role: 'Exco Kebajikan & Kerohanian',
+                biro: 'Biro Kebajikan & Kerohanian',
+                motto: 'Menyantuni kebajikan warga kolej dengan penuh cakna.',
+                image: createInitialAvatarSvg('MF', '#0369a1')
+            }
+        ];
+
+        /* ===================================================================
+           2. PENGURUSAN STATE & LOCALSTORAGE
+           =================================================================== */
+        let activities = [];
+        let aboutData = {};
+        let teamMembers = [];
+        let socialLinks = {};
+        let adminAccounts = [];
+        let customLogoDataUrl = null;
+        let loggedInAdminEmail = null;
+
+        let currentView = 'takwim';
+        let calendarYear = 2026;
+        let calendarMonth = 11; // Disember 2026
+        let selectedCalendarDate = null;
+        let countdownInterval = null;
+
+        let carouselIndex = 0;
+        let carouselAutoplay = true;
+        let carouselInterval = null;
+
+        function loadData() {
+            try {
+                activities = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVITIES)) || JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+                aboutData = JSON.parse(localStorage.getItem(STORAGE_KEYS.ABOUT)) || JSON.parse(JSON.stringify(DEFAULT_ABOUT));
+                teamMembers = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEAM)) || JSON.parse(JSON.stringify(DEFAULT_TEAM));
+                socialLinks = JSON.parse(localStorage.getItem(STORAGE_KEYS.SOCIALS)) || JSON.parse(JSON.stringify(DEFAULT_SOCIALS));
+                adminAccounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMINS)) || JSON.parse(JSON.stringify(DEFAULT_ADMINS));
+                customLogoDataUrl = localStorage.getItem(STORAGE_KEYS.LOGO) || null;
+                loggedInAdminEmail = sessionStorage.getItem(STORAGE_KEYS.SESSION) || null;
+            } catch (e) {
+                console.error('Ralat memuatkan data:', e);
+                activities = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+                aboutData = JSON.parse(JSON.stringify(DEFAULT_ABOUT));
+                teamMembers = JSON.parse(JSON.stringify(DEFAULT_TEAM));
+                socialLinks = JSON.parse(JSON.stringify(DEFAULT_SOCIALS));
+                adminAccounts = JSON.parse(JSON.stringify(DEFAULT_ADMINS));
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.ACTIVITIES, JSON.stringify(activities));
+                localStorage.setItem(STORAGE_KEYS.ABOUT, JSON.stringify(aboutData));
+                localStorage.setItem(STORAGE_KEYS.TEAM, JSON.stringify(teamMembers));
+                localStorage.setItem(STORAGE_KEYS.SOCIALS, JSON.stringify(socialLinks));
+                localStorage.setItem(STORAGE_KEYS.ADMINS, JSON.stringify(adminAccounts));
+                if (customLogoDataUrl) {
+                    localStorage.setItem(STORAGE_KEYS.LOGO, customLogoDataUrl);
+                } else {
+                    localStorage.removeItem(STORAGE_KEYS.LOGO);
+                }
+            } catch (e) {
+                console.error('Ralat menyimpan data:', e);
+                showToast('Gagal menyimpan ke storan pelayar (saiz fail imej terlalu besar).', 'error');
+            }
+        }
+
+        /* ===================================================================
+           3. RANTAIAN FALLBACK LOGO, SLOGAN & PAUTAN SOSIAL GLOBAL
+           =================================================================== */
+        function handleLogoFallback(imgEl) {
+            const step = Number(imgEl.dataset.fallbackStep || '0');
+            if (step === 0) {
+                imgEl.dataset.fallbackStep = '1';
+                imgEl.src = DEFAULT_LOGO_SECONDARY;
+            } else if (step === 1) {
+                imgEl.dataset.fallbackStep = '2';
+                imgEl.src = FALLBACK_LOGO_SVG;
+            }
+        }
+
+        function applyGlobalBranding() {
+            const logoSrc = customLogoDataUrl || DEFAULT_LOGO_PRIMARY;
+            document.querySelectorAll('.jpkk-logo-img').forEach(img => {
+                delete img.dataset.fallbackStep;
+                img.src = logoSrc;
+            });
+
+            const sloganText = aboutData.slogan || 'Sinergi Aspirasi, Manifestasi Progresif';
+            document.querySelectorAll('.jpkk-slogan-text').forEach(el => {
+                el.textContent = sloganText;
+            });
+
+            const map = {
+                whatsapp: 'footer-link-whatsapp',
+                telegram: 'footer-link-telegram',
+                instagram: 'footer-link-instagram',
+                facebook: 'footer-link-facebook',
+                tiktok: 'footer-link-tiktok',
+                youtube: 'footer-link-youtube'
+            };
+            Object.entries(map).forEach(([key, elId]) => {
+                const el = document.getElementById(elId);
+                if (el && socialLinks[key]) el.href = socialLinks[key];
+            });
+        }
+
+        /* ===================================================================
+           4. FUNGSI UTILITI & FORMAT TARIKH
+           =================================================================== */
+        function formatMalayDate(dateStr) {
+            if (!dateStr) return '-';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parseInt(parts[2], 10)} ${MALAY_MONTHS[parseInt(parts[1], 10) - 1]} ${parseInt(parts[0], 10)}`;
+        }
+
+        function getMonthYearKey(dateStr) {
+            const parts = dateStr.split('-');
+            return `${MALAY_MONTHS[parseInt(parts[1], 10) - 1]} ${parseInt(parts[0], 10)}`;
+        }
+
+        function getSortKey(dateStr) {
+            return new Date(dateStr + 'T00:00:00').getTime();
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function getFallbackImage(text = 'Program JPKK') {
+            return `https://placehold.co/800x500/0f172a/fbbf24?text=${encodeURIComponent(text)}`;
+        }
+
+        function getFallbackAvatar(name = 'JP') {
+            const initials = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase() || 'JP';
+            return createInitialAvatarSvg(initials, '#4c1d95');
+        }
+
+        /* ===================================================================
+           5. SISTEM LOG MASUK ADMIN & NAVIGASI PAPARAN
+           =================================================================== */
+        function updateAuthButtonsUI() {
+            const isLoggedIn = Boolean(loggedInAdminEmail);
+            const isAdminView = currentView === 'admin';
+            const desktopModeBtn = document.getElementById('btn-mode-desktop');
+            const mobileModeBtn = document.getElementById('btn-mode-mobile-top');
+            const logoutDesktop = document.getElementById('btn-logout-desktop');
+            const logoutMobile = document.getElementById('btn-logout-mobile');
+
+            if (isLoggedIn) {
+                logoutDesktop.classList.remove('hidden');
+                logoutMobile.classList.remove('hidden');
+            } else {
+                logoutDesktop.classList.add('hidden');
+                logoutMobile.classList.add('hidden');
+            }
+
+            if (isAdminView) {
+                desktopModeBtn.innerHTML = `<i class="fa-solid fa-globe"></i><span>Paparan Umum</span>`;
+                mobileModeBtn.innerHTML = `<i class="fa-solid fa-globe"></i><span>Umum</span>`;
+            } else if (isLoggedIn) {
+                desktopModeBtn.innerHTML = `<i class="fa-solid fa-gauge-high"></i><span>Panel Admin</span>`;
+                mobileModeBtn.innerHTML = `<i class="fa-solid fa-gauge-high"></i><span>Panel</span>`;
+            } else {
+                desktopModeBtn.innerHTML = `<i class="fa-solid fa-user-shield"></i><span>Paparan Admin</span>`;
+                mobileModeBtn.innerHTML = `<i class="fa-solid fa-user-shield"></i><span>Admin</span>`;
+            }
+        }
+
+        function handleAdminButtonClick() {
+            if (currentView === 'admin') {
+                switchView('takwim');
+                return;
+            }
+            if (loggedInAdminEmail) {
+                switchView('admin');
+            } else {
+                openLoginModal();
+            }
+        }
+
+        function openLoginModal() {
+            document.getElementById('login-error-msg').classList.add('hidden');
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-password').value = '';
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('login-email').focus(), 100);
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('login-password');
+            const icon = document.getElementById('login-eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
+            const passInput = document.getElementById('login-password').value;
+
+            const matched = adminAccounts.find(acc => acc.email.toLowerCase() === emailInput && acc.password === passInput);
+
+            if (matched) {
+                loggedInAdminEmail = matched.email;
+                sessionStorage.setItem(STORAGE_KEYS.SESSION, loggedInAdminEmail);
+                closeLoginModal();
+                showToast(`Selamat datang, ${loggedInAdminEmail}!`, 'success');
+                switchView('admin');
+            } else {
+                document.getElementById('login-error-msg').classList.remove('hidden');
+            }
+        }
+
+        function handleAdminLogout() {
+            loggedInAdminEmail = null;
+            sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+            showToast('Anda telah log keluar dari Panel Admin.', 'info');
+            switchView('takwim');
+        }
+
+        function switchView(viewName) {
+            if (viewName === 'admin' && !loggedInAdminEmail) {
+                openLoginModal();
+                return;
+            }
+
+            currentView = viewName;
+            ['takwim', 'selesai', 'tentang', 'admin'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white/15', 'text-gold-400');
+            });
+            const activeBtn = document.getElementById(`nav-${viewName}`);
+            if (activeBtn) activeBtn.classList.add('bg-white/15', 'text-gold-400');
+
+            updateAuthButtonsUI();
+
+            if (viewName === 'admin') renderAdminView();
+            else if (viewName === 'tentang') renderAboutView();
+            else if (viewName === 'selesai') renderCompletedView();
+            else if (viewName === 'takwim') renderPublicTakwim();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+        }
+
+        /* ===================================================================
+           6. PAPARAN UMUM: STATISTIK, SPOTLIGHT, KALENDAR, TIMELINE & SENARAI
+           =================================================================== */
+        function renderPublicTakwim() {
+            renderStats();
+            renderSpotlight();
+            renderCalendar();
+            renderTimeline();
+            populateMonthFilter();
+            renderAllActivitiesByMonth();
+        }
+
+        function renderStats() {
+            document.getElementById('stat-upcoming').textContent = activities.filter(a => a.status === 'Akan Datang').length;
+            document.getElementById('stat-completed').textContent = activities.filter(a => a.status === 'Telah Selesai').length;
+            document.getElementById('stat-total').textContent = activities.length;
+        }
+
+        function renderSpotlight() {
+            const container = document.getElementById('spotlight-container');
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            const now = new Date();
+            now.setHours(0, 0, 0, 0);
+
+            const upcoming = activities
+                .filter(a => a.status === 'Akan Datang')
+                .sort((a, b) => getSortKey(a.date) - getSortKey(b.date));
+
+            const nearest = upcoming.find(a => getSortKey(a.date) >= now.getTime()) || upcoming[0];
+
+            if (!nearest) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 border border-slate-200 text-center">
+                        <i class="fa-solid fa-calendar-check text-4xl text-gold-500 mb-3"></i>
+                        <h3 class="text-xl font-bold text-navy-900">Tiada Aktiviti Akan Datang Buat Masa Ini</h3>
+                        <p class="text-sm text-slate-500 mt-1">Semua program yang dijadualkan telah selesai dilaksanakan.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="bg-white rounded-3xl shadow-md border border-gold-500/30 overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <div class="lg:col-span-5 relative min-h-[260px] lg:min-h-[340px] bg-navy-900">
+                            <img src="${escapeHtml(nearest.image)}" alt="${escapeHtml(nearest.title)}"
+                                 onerror="this.src='${getFallbackImage(nearest.title)}'"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-500 text-navy-950 text-xs font-extrabold shadow-lg uppercase tracking-wide">
+                                    <i class="fa-solid fa-fire"></i> Aktiviti Terdekat
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-3">
+                                    <span class="px-3 py-1 rounded-lg bg-royal-50 text-royal-900 text-xs font-bold">
+                                        <i class="fa-solid fa-tag mr-1 text-gold-600"></i>${escapeHtml(nearest.biro)}
+                                    </span>
+                                    <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Akan Datang</span>
+                                </div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 leading-tight mb-3">
+                                    ${escapeHtml(nearest.title)}
+                                </h2>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5 line-clamp-3">
+                                    ${escapeHtml(nearest.description)}
+                                </p>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-100 mb-6">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-calendar text-gold-600 w-4"></i>
+                                        <span class="font-semibold">${formatMalayDate(nearest.date)}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-clock text-gold-600 w-4"></i>
+                                        <span class="font-semibold">${escapeHtml(nearest.time)}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-location-dot text-gold-600 w-4"></i>
+                                        <span class="font-semibold truncate">${escapeHtml(nearest.location)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kiraan Detik Masa Nyata -->
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <div class="bg-navy-900 text-white rounded-xl px-2.5 sm:px-3 py-2 text-center min-w-[54px]">
+                                        <span id="cd-days" class="block text-base sm:text-lg font-extrabold text-gold-400">00</span>
+                                        <span class="text-[10px] uppercase text-slate-300">Hari</span>
+                                    </div>
+                                    <div class="bg-navy-900 text-white rounded-xl px-2.5 sm:px-3 py-2 text-center min-w-[54px]">
+                                        <span id="cd-hours" class="block text-base sm:text-lg font-extrabold text-gold-400">00</span>
+                                        <span class="text-[10px] uppercase text-slate-300">Jam</span>
+                                    </div>
+                                    <div class="bg-navy-900 text-white rounded-xl px-2.5 sm:px-3 py-2 text-center min-w-[54px]">
+                                        <span id="cd-mins" class="block text-base sm:text-lg font-extrabold text-gold-400">00</span>
+                                        <span class="text-[10px] uppercase text-slate-300">Minit</span>
+                                    </div>
+                                    <div class="bg-navy-900 text-white rounded-xl px-2.5 sm:px-3 py-2 text-center min-w-[54px]">
+                                        <span id="cd-secs" class="block text-base sm:text-lg font-extrabold text-gold-400">00</span>
+                                        <span class="text-[10px] uppercase text-slate-300">Saat</span>
+                                    </div>
+                                </div>
+                                <button onclick="openActivityModal('${nearest.id}')" class="px-6 py-3 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+                                    Lihat Butiran <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+
+            const targetTime = new Date(nearest.date + 'T08:00:00').getTime();
+            function updateCountdown() {
+                const diff = targetTime - new Date().getTime();
+                const dEl = document.getElementById('cd-days');
+                const hEl = document.getElementById('cd-hours');
+                const mEl = document.getElementById('cd-mins');
+                const sEl = document.getElementById('cd-secs');
+                if (!dEl) return;
+
+                if (diff <= 0) {
+                    dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = '00';
+                    return;
+                }
+                dEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                hEl.textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                mEl.textContent = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                sEl.textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+            }
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 1000);
+        }
+
+        function switchVisualTab(tab) {
+            const calPanel = document.getElementById('visual-calendar-panel');
+            const tlPanel = document.getElementById('visual-timeline-panel');
+            const calBtn = document.getElementById('tab-visual-calendar');
+            const tlBtn = document.getElementById('tab-visual-timeline');
+
+            if (tab === 'calendar') {
+                calPanel.classList.remove('hidden');
+                tlPanel.classList.add('hidden');
+                calBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all bg-royal-900 text-white shadow';
+                tlBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-navy-900';
+            } else {
+                calPanel.classList.add('hidden');
+                tlPanel.classList.remove('hidden');
+                tlBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all bg-royal-900 text-white shadow';
+                calBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-navy-900';
+            }
+        }
+
+        function changeCalendarMonth(delta) {
+            calendarMonth += delta;
+            if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
+            else if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
+            if (calendarYear < 2026) { calendarYear = 2026; calendarMonth = 0; }
+            if (calendarYear > 2027) { calendarYear = 2027; calendarMonth = 11; }
+            selectedCalendarDate = null;
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            document.getElementById('calendar-month-label').textContent = `${MALAY_MONTHS[calendarMonth]} ${calendarYear}`;
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            const firstDay = new Date(calendarYear, calendarMonth, 1).getDay();
+            const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+
+            for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div class="h-11 sm:h-12"></div>`;
+
+            const monthEvents = {};
+            activities.forEach(act => {
+                const [y, m, d] = act.date.split('-').map(Number);
+                if (y === calendarYear && (m - 1) === calendarMonth) {
+                    if (!monthEvents[d]) monthEvents[d] = [];
+                    monthEvents[d].push(act);
+                }
+            });
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${calendarYear}-${String(calendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayActs = monthEvents[day] || [];
+                const hasUpcoming = dayActs.some(a => a.status === 'Akan Datang');
+                const hasCompleted = dayActs.some(a => a.status === 'Telah Selesai');
+                const isSelected = selectedCalendarDate === dateStr;
+
+                let bgClass = 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200/80';
+                if (hasUpcoming) bgClass = 'bg-amber-50 hover:bg-amber-100 text-navy-900 border-gold-400 font-bold';
+                else if (hasCompleted) bgClass = 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-400 font-bold';
+
+                const ringClass = isSelected ? 'ring-2 ring-royal-700 ring-offset-1' : '';
+                let dots = '';
+                if (hasUpcoming) dots += `<span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>`;
+                if (hasCompleted) dots += `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>`;
+
+                grid.innerHTML += `
+                    <button onclick="selectCalendarDate('${dateStr}')" class="h-11 sm:h-12 rounded-xl border flex flex-col items-center justify-center transition ${bgClass} ${ringClass}">
+                        <span class="text-xs sm:text-sm">${day}</span>
+                        ${dots ? `<div class="flex gap-1 mt-0.5">${dots}</div>` : ''}
+                    </button>`;
+            }
+            renderCalendarSidePanel();
+        }
+
+        function selectCalendarDate(dateStr) {
+            selectedCalendarDate = dateStr;
+            renderCalendar();
+        }
+
+        function renderCalendarSidePanel() {
+            const label = document.getElementById('selected-date-label');
+            const list = document.getElementById('calendar-day-events');
+
+            let filtered = [];
+            if (selectedCalendarDate) {
+                label.textContent = formatMalayDate(selectedCalendarDate);
+                filtered = activities.filter(a => a.date === selectedCalendarDate);
+            } else {
+                label.textContent = `Program ${MALAY_MONTHS[calendarMonth]} ${calendarYear}`;
+                filtered = activities.filter(a => {
+                    const [y, m] = a.date.split('-').map(Number);
+                    return y === calendarYear && (m - 1) === calendarMonth;
+                });
+            }
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-8 text-slate-300">
+                        <i class="fa-regular fa-calendar-xmark text-3xl mb-2 opacity-60"></i>
+                        <p class="text-sm">Tiada program dijadualkan pada tarikh ini.</p>
+                    </div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(act => `
+                <div onclick="openActivityModal('${act.id}')" class="p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 cursor-pointer transition">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${act.status === 'Akan Datang' ? 'bg-gold-500 text-navy-950' : 'bg-emerald-500 text-white'}">
+                            ${act.status}
+                        </span>
+                        <span class="text-xs text-slate-300">${formatMalayDate(act.date)}</span>
+                    </div>
+                    <h5 class="font-bold text-sm text-white leading-snug">${escapeHtml(act.title)}</h5>
+                    <p class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-location-dot text-gold-400 mr-1"></i>${escapeHtml(act.location)}</p>
+                </div>`).join('');
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            const sorted = [...activities].sort((a, b) => getSortKey(a.date) - getSortKey(b.date));
+            if (sorted.length === 0) {
+                container.innerHTML = `<p class="text-slate-500 text-sm pl-6">Tiada aktiviti untuk dipaparkan.</p>`;
+                return;
+            }
+            container.innerHTML = sorted.map(act => {
+                const isUpcoming = act.status === 'Akan Datang';
+                return `
+                    <div class="relative pl-6 sm:pl-8">
+                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full border-4 border-white shadow ${isUpcoming ? 'bg-gold-500' : 'bg-emerald-500'}"></span>
+                        <div onclick="openActivityModal('${act.id}')" class="bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-royal-600 rounded-2xl p-4 sm:p-5 transition cursor-pointer shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-extrabold text-royal-900 bg-royal-50 px-3 py-1 rounded-lg">
+                                    <i class="fa-solid fa-calendar-day mr-1 text-gold-600"></i>${formatMalayDate(act.date)}
+                                </span>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full ${isUpcoming ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                                    ${act.status}
+                                </span>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-extrabold text-navy-900">${escapeHtml(act.title)}</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-2">${escapeHtml(act.description)}</p>
+                            <div class="flex flex-wrap gap-4 mt-3 text-xs text-slate-500 font-medium">
+                                <span><i class="fa-solid fa-clock text-gold-600 mr-1"></i>${escapeHtml(act.time)}</span>
+                                <span><i class="fa-solid fa-location-dot text-gold-600 mr-1"></i>${escapeHtml(act.location)}</span>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function populateMonthFilter() {
+            const select = document.getElementById('filter-month');
+            const currentVal = select.value;
+            const sorted = [...activities].sort((a, b) => getSortKey(a.date) - getSortKey(b.date));
+            const months = [...new Set(sorted.map(a => getMonthYearKey(a.date)))];
+
+            select.innerHTML = `<option value="ALL">Semua Bulan</option>` +
+                months.map(m => `<option value="${m}">${m}</option>`).join('');
+            if (months.includes(currentVal)) select.value = currentVal;
+        }
+
+        function createActivityCardHTML(act) {
+            const isUpcoming = act.status === 'Akan Datang';
+            return `
+                <article onclick="openActivityModal('${act.id}')" class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 overflow-hidden transition-all duration-300 cursor-pointer flex flex-col group">
+                    <div class="relative h-48 bg-navy-900 overflow-hidden">
+                        <img src="${escapeHtml(act.image)}" alt="${escapeHtml(act.title)}"
+                             onerror="this.src='${getFallbackImage(act.title)}'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold shadow ${isUpcoming ? 'bg-gold-500 text-navy-950' : 'bg-emerald-500 text-white'}">
+                                ${act.status}
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-navy-950/80 backdrop-blur-sm text-white text-[11px] font-semibold">
+                                ${escapeHtml(act.biro)}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="text-xs font-bold text-gold-600 mb-1.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-calendar-days"></i> ${formatMalayDate(act.date)}
+                        </div>
+                        <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-royal-700 transition leading-snug mb-2">
+                            ${escapeHtml(act.title)}
+                        </h3>
+                        <p class="text-sm text-slate-600 line-clamp-2 mb-4 flex-grow">${escapeHtml(act.description)}</p>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+                            <span class="truncate max-w-[65%]"><i class="fa-solid fa-location-dot text-ocean-600 mr-1"></i>${escapeHtml(act.location)}</span>
+                            <span class="text-royal-900 font-bold group-hover:translate-x-1 transition-transform">Butiran <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+                </article>`;
+        }
+
+        function renderGroupedActivities(list, containerId, emptyMsg) {
+            const container = document.getElementById(containerId);
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-10 text-center border border-slate-200">
+                        <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-slate-600 font-semibold">${emptyMsg}</p>
+                    </div>`;
+                return;
+            }
+            const sorted = [...list].sort((a, b) => getSortKey(a.date) - getSortKey(b.date));
+            const grouped = {};
+            sorted.forEach(act => {
+                const key = getMonthYearKey(act.date);
+                if (!grouped[key]) grouped[key] = [];
+                grouped[key].push(act);
+            });
+
+            container.innerHTML = Object.entries(grouped).map(([monthYear, items]) => `
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <h3 class="text-xl font-extrabold text-royal-900 bg-royal-50 px-4 py-1.5 rounded-xl border border-royal-100">${monthYear}</h3>
+                        <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">${items.length} Program</span>
+                        <div class="flex-grow h-px bg-slate-200"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${items.map(createActivityCardHTML).join('')}
+                    </div>
+                </div>`).join('');
+        }
+
+        function renderAllActivitiesByMonth() {
+            const query = (document.getElementById('search-activity').value || '').toLowerCase().trim();
+            const selectedMonth = document.getElementById('filter-month').value;
+            const selectedStatus = document.getElementById('filter-status').value;
+
+            const filtered = activities.filter(act => {
+                const matchText = act.title.toLowerCase().includes(query) ||
+                                  act.description.toLowerCase().includes(query) ||
+                                  act.biro.toLowerCase().includes(query);
+                const matchMonth = selectedMonth === 'ALL' || getMonthYearKey(act.date) === selectedMonth;
+                const matchStatus = selectedStatus === 'ALL' || act.status === selectedStatus;
+                return matchText && matchMonth && matchStatus;
+            });
+
+            renderGroupedActivities(filtered, 'activities-by-month-container', 'Tiada aktiviti yang sepadan dengan penapis anda.');
+        }
+
+        /* ===================================================================
+           7. HALAMAN AKTIVITI SELESAI & TENTANG KAMI (CAROUSELL)
+           =================================================================== */
+        function renderCompletedView() {
+            const query = (document.getElementById('search-completed')?.value || '').toLowerCase().trim();
+            const allCompleted = activities.filter(a => a.status === 'Telah Selesai');
+            document.getElementById('completed-page-count').textContent = allCompleted.length;
+
+            const filtered = allCompleted.filter(act =>
+                act.title.toLowerCase().includes(query) ||
+                act.description.toLowerCase().includes(query) ||
+                act.biro.toLowerCase().includes(query)
+            );
+            renderGroupedActivities(filtered, 'completed-activities-container', 'Tiada aktiviti selesai yang sepadan dengan carian anda.');
+        }
+
+        function renderAboutView() {
+            document.getElementById('about-intro-text').textContent = aboutData.intro;
+            document.getElementById('about-vision-text').textContent = aboutData.vision;
+            document.getElementById('about-mission-text').textContent = aboutData.mission;
+            renderTeamCarousel();
+            startCarouselAutoplay();
+        }
+
+        function getCardsPerView() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 640) return 2;
+            return 1;
+        }
+
+        function renderTeamCarousel() {
+            const track = document.getElementById('team-carousel-track');
+            const dotsContainer = document.getElementById('team-carousel-dots');
+
+            if (teamMembers.length === 0) {
+                track.innerHTML = `<div class="w-full text-center py-8 text-slate-500">Tiada ahli pasukan direkodkan.</div>`;
+                dotsContainer.innerHTML = '';
+                return;
+            }
+
+            const perView = getCardsPerView();
+            const maxIndex = Math.max(0, teamMembers.length - perView);
+            if (carouselIndex > maxIndex) carouselIndex = 0;
+
+            track.innerHTML = teamMembers.map(member => `
+                <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                    <div class="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-royal-600 hover:shadow-lg transition-all text-center h-full flex flex-col items-center">
+                        <img src="${escapeHtml(member.image)}" alt="${escapeHtml(member.name)}"
+                             onerror="this.src='${getFallbackAvatar(member.name)}'"
+                             class="w-28 h-28 rounded-full object-cover border-4 border-gold-500 shadow-md mb-4">
+                        <span class="px-3 py-1 rounded-full bg-royal-900 text-gold-400 text-[11px] font-bold uppercase tracking-wide mb-2">
+                            ${escapeHtml(member.role)}
+                        </span>
+                        <h3 class="text-lg font-extrabold text-navy-900">${escapeHtml(member.name)}</h3>
+                        <p class="text-xs font-semibold text-ocean-600 mt-0.5 mb-3">${escapeHtml(member.biro)}</p>
+                        <p class="text-sm text-slate-600 italic mt-auto pt-3 border-t border-slate-200/70 w-full">
+                            "${escapeHtml(member.motto)}"
+                        </p>
+                    </div>
+                </div>`).join('');
+
+            track.style.transform = `translateX(-${(100 / perView) * carouselIndex}%)`;
+
+            const totalDots = maxIndex + 1;
+            dotsContainer.innerHTML = Array.from({ length: totalDots }, (_, i) => `
+                <button onclick="goToCarouselSlide(${i})" class="h-2.5 rounded-full transition-all ${i === carouselIndex ? 'w-8 bg-royal-700' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}" aria-label="Slaid ${i + 1}"></button>`).join('');
+        }
+
+        function moveCarousel(step) {
+            const maxIndex = Math.max(0, teamMembers.length - getCardsPerView());
+            carouselIndex += step;
+            if (carouselIndex > maxIndex) carouselIndex = 0;
+            if (carouselIndex < 0) carouselIndex = maxIndex;
+            renderTeamCarousel();
+        }
+
+        function goToCarouselSlide(index) {
+            carouselIndex = index;
+            renderTeamCarousel();
+        }
+
+        function startCarouselAutoplay() {
+            if (carouselInterval) clearInterval(carouselInterval);
+            if (!carouselAutoplay) return;
+            carouselInterval = setInterval(() => {
+                if (currentView === 'tentang' && teamMembers.length > getCardsPerView()) moveCarousel(1);
+            }, 4500);
+        }
+
+        function toggleCarouselAutoplay() {
+            carouselAutoplay = !carouselAutoplay;
+            const btn = document.getElementById('btn-autoplay');
+            if (carouselAutoplay) {
+                btn.innerHTML = `<i class="fa-solid fa-pause text-gold-600"></i> <span>Auto-Play: Aktif</span>`;
+                startCarouselAutoplay();
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-play text-slate-500"></i> <span>Auto-Play: Henti</span>`;
+                if (carouselInterval) clearInterval(carouselInterval);
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (currentView === 'tentang') renderTeamCarousel();
+        });
+
+        /* ===================================================================
+           8. MODAL BUTIRAN PENUH AKTIVITI
+           =================================================================== */
+        function openActivityModal(id) {
+            const act = activities.find(a => a.id === id);
+            if (!act) return;
+            const isUpcoming = act.status === 'Akan Datang';
+            document.getElementById('activity-modal-content').innerHTML = `
+                <div class="relative h-64 sm:h-72 bg-navy-900">
+                    <img src="${escapeHtml(act.image)}" alt="${escapeHtml(act.title)}"
+                         onerror="this.src='${getFallbackImage(act.title)}'"
+                         class="w-full h-full object-cover">
+                    <div class="absolute bottom-4 left-6 flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold shadow ${isUpcoming ? 'bg-gold-500 text-navy-950' : 'bg-emerald-500 text-white'}">${act.status}</span>
+                        <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-navy-950/80 text-white">${escapeHtml(act.biro)}</span>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mb-4">${escapeHtml(act.title)}</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/70 mb-6 text-sm">
+                        <div>
+                            <span class="block text-[11px] uppercase font-bold text-slate-400">Tarikh</span>
+                            <span class="font-bold text-navy-900"><i class="fa-solid fa-calendar text-gold-600 mr-1.5"></i>${formatMalayDate(act.date)}</span>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] uppercase font-bold text-slate-400">Masa</span>
+                            <span class="font-bold text-navy-900"><i class="fa-solid fa-clock text-gold-600 mr-1.5"></i>${escapeHtml(act.time)}</span>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] uppercase font-bold text-slate-400">Lokasi</span>
+                            <span class="font-bold text-navy-900"><i class="fa-solid fa-location-dot text-gold-600 mr-1.5"></i>${escapeHtml(act.location)}</span>
+                        </div>
+                    </div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Deskripsi Program</h4>
+                    <p class="text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(act.description)}</p>
+                </div>`;
+            const modal = document.getElementById('activity-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeActivityModal() {
+            const modal = document.getElementById('activity-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ===================================================================
+           9. DASHBOARD ADMIN (3 TAB PENGURUSAN)
+           =================================================================== */
+        function switchAdminTab(tab) {
+            ['activities', 'about', 'settings'].forEach(t => {
+                document.getElementById(`admin-panel-${t}`).classList.add('hidden');
+                document.getElementById(`admin-tab-${t}`).className = 'px-5 py-3 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2';
+            });
+            document.getElementById(`admin-panel-${tab}`).classList.remove('hidden');
+            document.getElementById(`admin-tab-${tab}`).className = 'px-5 py-3 rounded-xl text-sm font-bold bg-royal-900 text-white shadow transition flex items-center gap-2';
+        }
+
+        function renderAdminView() {
+            document.getElementById('admin-logged-email').textContent = `Log masuk sebagai: ${loggedInAdminEmail}`;
+            renderAdminActivitiesList();
+            document.getElementById('admin-about-slogan').value = aboutData.slogan || '';
+            document.getElementById('admin-about-intro').value = aboutData.intro || '';
+            document.getElementById('admin-about-vision').value = aboutData.vision || '';
+            document.getElementById('admin-about-mission').value = aboutData.mission || '';
+            renderAdminTeamList();
+
+            document.getElementById('admin-logo-status').textContent = customLogoDataUrl
+                ? 'Logo tersuai telah dimuat naik (disimpan dalam pelayar)'
+                : 'Menggunakan fail lalai: LOGO JPKK_2.png';
+            document.getElementById('soc-whatsapp').value = socialLinks.whatsapp || '';
+            document.getElementById('soc-telegram').value = socialLinks.telegram || '';
+            document.getElementById('soc-instagram').value = socialLinks.instagram || '';
+            document.getElementById('soc-facebook').value = socialLinks.facebook || '';
+            document.getElementById('soc-tiktok').value = socialLinks.tiktok || '';
+            document.getElementById('soc-youtube').value = socialLinks.youtube || '';
+            renderAdminAccountsList();
+        }
+
+        function handleImageUpload(input, targetUrlInputId, previewImgId) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById(targetUrlInputId).value = e.target.result;
+                updateImagePreview(e.target.result, previewImgId);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateImagePreview(url, previewImgId) {
+            const img = document.getElementById(previewImgId);
+            const wrap = document.getElementById(`${previewImgId}-wrap`);
+            if (url && url.trim() !== '') {
+                img.src = url;
+                wrap.classList.remove('hidden');
+            } else {
+                wrap.classList.add('hidden');
+            }
+        }
+
+        /* --- CRUD AKTIVITI --- */
+        function renderAdminActivitiesList() {
+            const container = document.getElementById('admin-activities-list');
+            document.getElementById('admin-act-count').textContent = activities.length;
+            const sorted = [...activities].sort((a, b) => getSortKey(a.date) - getSortKey(b.date));
+
+            if (sorted.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">Tiada aktiviti direkodkan.</p>`;
+                return;
+            }
+            container.innerHTML = sorted.map(act => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <img src="${escapeHtml(act.image)}" alt="${escapeHtml(act.title)}"
+                             onerror="this.src='${getFallbackImage(act.title)}'"
+                             class="w-16 h-16 rounded-xl object-cover flex-shrink-0 border border-slate-200">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${act.status === 'Akan Datang' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${act.status}</span>
+                                <span class="text-xs font-semibold text-slate-500">${formatMalayDate(act.date)}</span>
+                            </div>
+                            <h4 class="font-bold text-navy-900 text-sm truncate">${escapeHtml(act.title)}</h4>
+                            <p class="text-xs text-slate-500 truncate">${escapeHtml(act.biro)} • ${escapeHtml(act.location)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-end sm:self-center flex-shrink-0">
+                        <button onclick="editActivity('${act.id}')" class="px-3 py-2 rounded-xl bg-royal-900/10 hover:bg-royal-900 text-royal-900 hover:text-white text-xs font-bold transition"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+                        <button onclick="confirmDeleteActivity('${act.id}')" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold transition"><i class="fa-solid fa-trash mr-1"></i>Padam</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function handleActivitySubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('act-id').value;
+            const title = document.getElementById('act-title').value.trim();
+            const date = document.getElementById('act-date').value;
+            const time = document.getElementById('act-time').value.trim();
+            const location = document.getElementById('act-location').value.trim();
+            const biro = document.getElementById('act-biro').value.trim();
+            const status = document.getElementById('act-status').value;
+            const description = document.getElementById('act-desc').value.trim();
+            const image = document.getElementById('act-image-url').value.trim() || getFallbackImage(title);
+
+            if (id) {
+                const idx = activities.findIndex(a => a.id === id);
+                if (idx !== -1) {
+                    activities[idx] = { id, title, date, time, location, biro, status, description, image };
+                    showToast('Aktiviti berjaya dikemas kini!', 'success');
+                }
+            } else {
+                activities.push({ id: 'act-' + Date.now(), title, date, time, location, biro, status, description, image });
+                showToast('Aktiviti baharu berjaya ditambah!', 'success');
+            }
+            saveData();
+            resetActivityForm();
+            renderAdminActivitiesList();
+            renderPublicTakwim();
+        }
+
+        function editActivity(id) {
+            const act = activities.find(a => a.id === id);
+            if (!act) return;
+            document.getElementById('act-id').value = act.id;
+            document.getElementById('act-title').value = act.title;
+            document.getElementById('act-date').value = act.date;
+            document.getElementById('act-time').value = act.time;
+            document.getElementById('act-location').value = act.location;
+            document.getElementById('act-biro').value = act.biro;
+            document.getElementById('act-status').value = act.status;
+            document.getElementById('act-desc').value = act.description;
+            document.getElementById('act-image-url').value = act.image;
+            updateImagePreview(act.image, 'act-image-preview');
+            document.getElementById('activity-form-title').textContent = 'Kemas Kini Aktiviti';
+            document.getElementById('act-submit-label').textContent = 'Kemas Kini Aktiviti';
+            document.getElementById('btn-cancel-activity-edit').classList.remove('hidden');
+            document.getElementById('activity-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetActivityForm() {
+            document.getElementById('activity-form').reset();
+            document.getElementById('act-id').value = '';
+            document.getElementById('act-image-preview-wrap').classList.add('hidden');
+            document.getElementById('activity-form-title').textContent = 'Tambah Aktiviti Baharu';
+            document.getElementById('act-submit-label').textContent = 'Simpan Aktiviti';
+            document.getElementById('btn-cancel-activity-edit').classList.add('hidden');
+        }
+
+        function confirmDeleteActivity(id) {
+            const act = activities.find(a => a.id === id);
+            if (!act) return;
+            openConfirmModal('Padam Aktiviti?', `Padam program "${act.title}"? Tindakan ini tidak boleh diundur.`, () => {
+                activities = activities.filter(a => a.id !== id);
+                saveData();
+                renderAdminActivitiesList();
+                renderPublicTakwim();
+                showToast('Aktiviti telah dipadam.', 'info');
+            });
+        }
+
+        /* --- KEMAS KINI TENTANG KAMI & PASUKAN --- */
+        function handleAboutSubmit(e) {
+            e.preventDefault();
+            aboutData.slogan = document.getElementById('admin-about-slogan').value.trim();
+            aboutData.intro = document.getElementById('admin-about-intro').value.trim();
+            aboutData.vision = document.getElementById('admin-about-vision').value.trim();
+            aboutData.mission = document.getElementById('admin-about-mission').value.trim();
+            saveData();
+            applyGlobalBranding();
+            showToast('Slogan & maklumat Tentang Kami berjaya dikemas kini!', 'success');
+        }
+
+        function renderAdminTeamList() {
+            const container = document.getElementById('admin-team-list');
+            document.getElementById('admin-team-count').textContent = teamMembers.length;
+            if (teamMembers.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500 col-span-2 text-center py-6">Tiada ahli pasukan direkodkan.</p>`;
+                return;
+            }
+            container.innerHTML = teamMembers.map(m => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}"
+                             onerror="this.src='${getFallbackAvatar(m.name)}'"
+                             class="w-12 h-12 rounded-full object-cover border-2 border-gold-500 flex-shrink-0">
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-navy-900 text-sm truncate">${escapeHtml(m.name)}</h4>
+                            <p class="text-xs font-semibold text-royal-700 truncate">${escapeHtml(m.role)}</p>
+                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(m.biro)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/60">
+                        <button onclick="editTeamMember('${m.id}')" class="px-3 py-1.5 rounded-lg bg-royal-900/10 hover:bg-royal-900 text-royal-900 hover:text-white text-xs font-bold transition">Edit</button>
+                        <button onclick="confirmDeleteTeamMember('${m.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold transition">Padam</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function handleTeamSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('team-id').value;
+            const name = document.getElementById('team-name').value.trim();
+            const role = document.getElementById('team-role').value.trim();
+            const biro = document.getElementById('team-biro').value.trim();
+            const motto = document.getElementById('team-motto').value.trim();
+            const image = document.getElementById('team-image-url').value.trim() || getFallbackAvatar(name);
+
+            if (id) {
+                const idx = teamMembers.findIndex(m => m.id === id);
+                if (idx !== -1) {
+                    teamMembers[idx] = { id, name, role, biro, motto, image };
+                    showToast('Maklumat ahli pasukan dikemas kini!', 'success');
+                }
+            } else {
+                teamMembers.push({ id: 'tm-' + Date.now(), name, role, biro, motto, image });
+                showToast('Ahli pasukan baharu berjaya ditambah!', 'success');
+            }
+            saveData();
+            resetTeamForm();
+            renderAdminTeamList();
+        }
+
+        function editTeamMember(id) {
+            const m = teamMembers.find(item => item.id === id);
+            if (!m) return;
+            document.getElementById('team-id').value = m.id;
+            document.getElementById('team-name').value = m.name;
+            document.getElementById('team-role').value = m.role;
+            document.getElementById('team-biro').value = m.biro;
+            document.getElementById('team-motto').value = m.motto;
+            document.getElementById('team-image-url').value = m.image;
+            updateImagePreview(m.image, 'team-image-preview');
+            document.getElementById('team-form-title').textContent = 'Kemas Kini Ahli Pasukan';
+            document.getElementById('team-submit-label').textContent = 'Kemas Kini Ahli';
+            document.getElementById('btn-cancel-team-edit').classList.remove('hidden');
+        }
+
+        function resetTeamForm() {
+            document.getElementById('team-form').reset();
+            document.getElementById('team-id').value = '';
+            document.getElementById('team-image-preview-wrap').classList.add('hidden');
+            document.getElementById('team-form-title').textContent = 'Tambah Ahli Pasukan';
+            document.getElementById('team-submit-label').textContent = 'Simpan Ahli Pasukan';
+            document.getElementById('btn-cancel-team-edit').classList.add('hidden');
+        }
+
+        function confirmDeleteTeamMember(id) {
+            const m = teamMembers.find(item => item.id === id);
+            if (!m) return;
+            openConfirmModal('Padam Ahli Pasukan?', `Padam "${m.name}" daripada senarai ahli pasukan?`, () => {
+                teamMembers = teamMembers.filter(item => item.id !== id);
+                saveData();
+                renderAdminTeamList();
+                showToast('Ahli pasukan telah dipadam.', 'info');
+            });
+        }
+
+        /* --- TAB 3: TETAPAN LOGO, MEDIA SOSIAL & AKAUN ADMIN --- */
+        function handleLogoUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                customLogoDataUrl = e.target.result;
+                saveData();
+                applyGlobalBranding();
+                document.getElementById('admin-logo-status').textContent = `Logo dimuat naik: ${file.name}`;
+                showToast('Logo organisasi berjaya dikemas kini di seluruh laman web!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetLogoToDefault() {
+            customLogoDataUrl = null;
+            saveData();
+            applyGlobalBranding();
+            document.getElementById('admin-logo-file').value = '';
+            document.getElementById('admin-logo-status').textContent = 'Menggunakan fail lalai: LOGO JPKK_2.png';
+            showToast('Logo diset semula ke fail lalai (LOGO JPKK_2.png).', 'info');
+        }
+
+        function handleSocialSubmit(e) {
+            e.preventDefault();
+            socialLinks = {
+                whatsapp: document.getElementById('soc-whatsapp').value.trim(),
+                telegram: document.getElementById('soc-telegram').value.trim(),
+                instagram: document.getElementById('soc-instagram').value.trim(),
+                facebook: document.getElementById('soc-facebook').value.trim(),
+                tiktok: document.getElementById('soc-tiktok').value.trim(),
+                youtube: document.getElementById('soc-youtube').value.trim()
+            };
+            saveData();
+            applyGlobalBranding();
+            showToast('Pautan media sosial berjaya dikemas kini!', 'success');
+        }
+
+        function renderAdminAccountsList() {
+            const container = document.getElementById('admin-accounts-list');
+            container.innerHTML = adminAccounts.map(acc => `
+                <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="fa-solid fa-user-shield text-royal-900"></i>
+                        <span class="font-bold text-navy-900 truncate">${escapeHtml(acc.email)}</span>
+                        ${acc.isDefault ? '<span class="px-2 py-0.5 rounded-full bg-gold-100 text-gold-700 text-[10px] font-bold">Default</span>' : ''}
+                    </div>
+                    ${!acc.isDefault ? `<button onclick="deleteAdminAccount('${escapeHtml(acc.email)}')" class="text-rose-600 hover:underline font-bold ml-2">Padam</button>` : ''}
+                </div>`).join('');
+        }
+
+        function handleChangePassword(e) {
+            e.preventDefault();
+            const newPass = document.getElementById('new-admin-password').value;
+            const idx = adminAccounts.findIndex(a => a.email.toLowerCase() === loggedInAdminEmail.toLowerCase());
+            if (idx !== -1) {
+                adminAccounts[idx].password = newPass;
+                saveData();
+                document.getElementById('new-admin-password').value = '';
+                showToast('Kata laluan akaun anda berjaya dikemas kini!', 'success');
+            }
+        }
+
+        function handleAddAdmin(e) {
+            e.preventDefault();
+            const email = document.getElementById('add-admin-email').value.trim();
+            const password = document.getElementById('add-admin-pass').value;
+            if (adminAccounts.some(a => a.email.toLowerCase() === email.toLowerCase())) {
+                showToast('Emel admin ini telah wujud.', 'error');
+                return;
+            }
+            adminAccounts.push({ email, password, isDefault: false });
+            saveData();
+            document.getElementById('add-admin-email').value = '';
+            document.getElementById('add-admin-pass').value = '';
+            renderAdminAccountsList();
+            showToast(`Akaun admin baharu (${email}) berjaya ditambah!`, 'success');
+        }
+
+        function deleteAdminAccount(email) {
+            adminAccounts = adminAccounts.filter(a => a.email !== email);
+            saveData();
+            renderAdminAccountsList();
+            showToast('Akaun admin tambahan telah dipadam.', 'info');
+        }
+
+        function openResetConfirmModal() {
+            openConfirmModal(
+                'Set Semula Semua Data Asal?',
+                'Semua perubahan aktiviti, Tentang Kami, pasukan, logo, media sosial, dan akaun admin tambahan akan dikembalikan kepada data asal Sesi 2026/2027.',
+                () => {
+                    Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+                    loadData();
+                    applyGlobalBranding();
+                    renderAdminView();
+                    renderPublicTakwim();
+                    showToast('Semua data berjaya diset semula kepada data asal!', 'success');
+                }
+            );
+        }
+
+        /* ===================================================================
+           10. MODAL PENGESAHAN & TOAST NOTIFIKASI
+           =================================================================== */
+        let confirmCallback = null;
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-msg').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-modal-btn').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') confirmCallback();
+            closeConfirmModal();
+        });
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-navy-900 text-white border border-gold-500/40'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-bold fade-in ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        /* ===================================================================
+           11. PERMULAAN APLIKASI (INITIALIZATION)
+           =================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            applyGlobalBranding();
+            switchView('takwim');
+        });
+    </script>
+</body>
+</html>
