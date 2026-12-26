@@ -249,7 +249,7 @@
                                 <span class="w-2 h-8 rounded-full bg-gradient-to-b from-royal-700 to-gold-500 inline-block"></span>
                                 Visual Kalendar & Garis Masa
                             </h2>
-                            <p class="text-sm text-slate-500 mt-1">Lihat tarikh program yang dihighlight secara interaktif atau ikuti garis masa kronologi sesi 26/27.</p>
+                            <p class="text-sm text-slate-500 mt-1">Lihat tarikh program yang dihighlight (termasuk program berbilang hari) atau ikuti garis masa kronologi sesi 26/27.</p>
                         </div>
                         <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl self-start sm:self-auto">
                             <button onclick="switchVisualTab('calendar')" id="tab-visual-calendar" class="px-4 py-2 rounded-xl text-sm font-bold transition-all bg-royal-900 text-white shadow">
@@ -328,7 +328,7 @@
                                 <span class="w-2 h-8 rounded-full bg-gradient-to-b from-royal-700 to-gold-500 inline-block"></span>
                                 Senarai Kesemua Aktiviti
                             </h2>
-                            <p class="text-sm text-slate-500 mt-1">Dikategorikan mengikut bulan. Klik mana-mana kad untuk paparan butiran penuh.</p>
+                            <p class="text-sm text-slate-500 mt-1">Dikategorikan mengikut bulan mula program. Klik mana-mana kad untuk paparan butiran penuh.</p>
                         </div>
 
                         <!-- Bar Carian, Penapis Bulan & Penapis Status -->
@@ -464,10 +464,10 @@
                     </div>
 
                     <div class="overflow-hidden">
-                        <div id="team-carousel-track" class="flex transition-transform duration-500 ease-out"></div>
+                        <div id="team-carousel-track" class="flex transition-transform duration-500 ease-in-out"></div>
                     </div>
 
-                    <div id="team-carousel-dots" class="flex items-center justify-center gap-2 mt-8"></div>
+                    <div id="team-carousel-dots" class="flex items-center justify-center gap-2 mt-6"></div>
                 </div>
             </div>
         </section>
@@ -547,18 +547,56 @@
                                     <input type="text" id="act-title" required placeholder="Contoh: Malam Kebudayaan Kolej" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
                                 </div>
 
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tarikh Program *</label>
-                                        <input type="date" id="act-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                <!-- Tarikh Mula & Tarikh Tamat Program -->
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                    <div class="flex items-center gap-2 text-xs font-bold text-navy-900 uppercase">
+                                        <i class="fa-solid fa-calendar-days text-gold-600"></i>
+                                        <span>Tempoh Tarikh Program</span>
                                     </div>
-                                    <div>
-                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Masa Program *</label>
-                                        <input type="text" id="act-time" required placeholder="8:00 Malam" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label for="act-start-date" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Tarikh Mula *</label>
+                                            <input type="date" id="act-start-date" required onchange="handleStartDateChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                        </div>
+                                        <div>
+                                            <label for="act-end-date" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Tarikh Tamat *</label>
+                                            <input type="date" id="act-end-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-royal-700 outline-none">
+                                        </div>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500">Untuk program satu hari, tetapkan tarikh tamat sama dengan tarikh mula.</p>
+                                </div>
+
+                                <!-- Masa Mula, Masa Tamat & Pilihan Sepanjang Hari -->
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2 text-xs font-bold text-navy-900 uppercase">
+                                            <i class="fa-solid fa-clock text-gold-600"></i>
+                                            <span>Waktu Program</span>
+                                        </div>
+                                        <label for="act-all-day" class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:border-royal-700 transition shadow-sm">
+                                            <input type="checkbox" id="act-all-day" onchange="toggleAllDayFields()" class="w-4 h-4 accent-royal-700 rounded cursor-pointer">
+                                            <span class="text-xs font-bold text-navy-900">Sepanjang Hari</span>
+                                        </label>
+                                    </div>
+
+                                    <div id="act-time-fields-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3 transition-opacity duration-200">
+                                        <div>
+                                            <label for="act-start-time" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Masa Mula *</label>
+                                            <input type="time" id="act-start-time" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-royal-700 outline-none disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed">
+                                        </div>
+                                        <div>
+                                            <label for="act-end-time" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Masa Tamat *</label>
+                                            <input type="time" id="act-end-time" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-royal-700 outline-none disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed">
+                                        </div>
+                                    </div>
+
+                                    <div id="act-all-day-note" class="hidden px-3 py-2 rounded-xl bg-royal-50 border border-royal-200 text-royal-900 text-xs font-semibold flex items-center gap-2">
+                                        <i class="fa-solid fa-sun text-gold-600"></i>
+                                        <span>Program ditetapkan sebagai <strong>Sepanjang Hari</strong> (tiada masa mula &amp; tamat diperlukan).</span>
                                     </div>
                                 </div>
 
-                                <div class="grid grid-cols-2 gap-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Lokasi / Tempat *</label>
                                         <input type="text" id="act-location" required placeholder="Dewan Utama Kolej" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none">
@@ -608,7 +646,7 @@
                         <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
                             <div class="flex items-center justify-between mb-5">
                                 <h2 class="text-xl font-extrabold text-navy-900">Senarai Aktiviti (<span id="admin-act-count">0</span>)</h2>
-                                <span class="text-xs text-slate-500">Disusun mengikut tarikh</span>
+                                <span class="text-xs text-slate-500">Disusun mengikut tarikh mula</span>
                             </div>
                             <div id="admin-activities-list" class="space-y-3"></div>
                         </div>
@@ -1022,13 +1060,13 @@
            0. KONFIGURASI FIREBASE (TAMPAL CONFIG PROJEK ANDA DI SINI)
            =================================================================== */
         const firebaseConfig = {
-            apiKey: "AIzaSyA2wpaExC282EbIgrFkHhdTzgAkAmhWs8A",
-  authDomain: "jpkk-takwim-2627.firebaseapp.com",
-  projectId: "jpkk-takwim-2627",
-  storageBucket: "jpkk-takwim-2627.firebasestorage.app",
-  messagingSenderId: "507936518435",
-  appId: "1:507936518435:web:2f644ec08c759d936a5c96"
-};
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.firebasestorage.app",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
 
         const isFirebaseConfigured = Boolean(
             firebaseConfig.apiKey &&
@@ -1084,6 +1122,11 @@
             {
                 id: 'act-1',
                 title: 'Minggu Mesra Penghuni & Orientasi Kolej',
+                startDate: '2026-10-12',
+                endDate: '2026-10-12',
+                isAllDay: false,
+                startTime: '08:30',
+                endTime: '17:00',
                 date: '2026-10-12',
                 time: '8:30 Pagi - 5:00 Petang',
                 location: 'Dewan Besar Kolej Kediaman',
@@ -1095,6 +1138,11 @@
             {
                 id: 'act-2',
                 title: 'Gotong-Royong Perdana Kolej Lestari',
+                startDate: '2026-11-07',
+                endDate: '2026-11-07',
+                isAllDay: false,
+                startTime: '08:00',
+                endTime: '12:30',
                 date: '2026-11-07',
                 time: '8:00 Pagi - 12:30 Tengah Hari',
                 location: 'Perkarangan Blok A hingga Blok D',
@@ -1106,6 +1154,11 @@
             {
                 id: 'act-3',
                 title: 'Forum Perdana: Mahasiswa Berintegriti',
+                startDate: '2026-11-24',
+                endDate: '2026-11-24',
+                isAllDay: false,
+                startTime: '20:30',
+                endTime: '22:45',
                 date: '2026-11-24',
                 time: '8:30 Malam - 10:45 Malam',
                 location: 'Surau Al-Hidayah Kolej Kediaman',
@@ -1117,6 +1170,11 @@
             {
                 id: 'act-4',
                 title: 'Kejohanan E-Sukan & Futsal Antara Blok',
+                startDate: '2026-12-12',
+                endDate: '2026-12-12',
+                isAllDay: false,
+                startTime: '08:00',
+                endTime: '18:00',
                 date: '2026-12-12',
                 time: '8:00 Pagi - 6:00 Petang',
                 location: 'Gelanggang Futsal & Bilik Aktiviti',
@@ -1128,6 +1186,11 @@
             {
                 id: 'act-5',
                 title: 'Malam Ambang Tahun Baharu & Doa Selamat',
+                startDate: '2026-12-31',
+                endDate: '2026-12-31',
+                isAllDay: false,
+                startTime: '20:00',
+                endTime: '23:30',
                 date: '2026-12-31',
                 time: '8:00 Malam - 11:30 Malam',
                 location: 'Dataran Utama Kolej Kediaman',
@@ -1139,6 +1202,11 @@
             {
                 id: 'act-6',
                 title: 'Bengkel Pengurusan Kewangan & Kerjaya Siswa',
+                startDate: '2027-01-18',
+                endDate: '2027-01-18',
+                isAllDay: false,
+                startTime: '09:00',
+                endTime: '13:00',
                 date: '2027-01-18',
                 time: '9:00 Pagi - 1:00 Petang',
                 location: 'Bilik Seminar Utama Kolej',
@@ -1150,6 +1218,11 @@
             {
                 id: 'act-7',
                 title: 'Larian Amal Neon JPKK 5KM (Kolej Run)',
+                startDate: '2027-02-14',
+                endDate: '2027-02-14',
+                isAllDay: false,
+                startTime: '19:30',
+                endTime: '22:30',
                 date: '2027-02-14',
                 time: '7:30 Malam - 10:30 Malam',
                 location: 'Dataran Kolej Kediaman',
@@ -1161,6 +1234,11 @@
             {
                 id: 'act-8',
                 title: 'Karnival Keusahawanan & Jualan Makanan',
+                startDate: '2027-03-20',
+                endDate: '2027-03-20',
+                isAllDay: false,
+                startTime: '10:00',
+                endTime: '22:00',
                 date: '2027-03-20',
                 time: '10:00 Pagi - 10:00 Malam',
                 location: 'Tapak Parkir Utama Kolej',
@@ -1172,6 +1250,11 @@
             {
                 id: 'act-9',
                 title: 'Program Khidmat Komuniti & Pemuliharaan Pantai',
+                startDate: '2027-04-10',
+                endDate: '2027-04-10',
+                isAllDay: false,
+                startTime: '07:30',
+                endTime: '13:00',
                 date: '2027-04-10',
                 time: '7:30 Pagi - 1:00 Petang',
                 location: 'Pantai Tok Jembal, Kuala Terengganu',
@@ -1183,6 +1266,11 @@
             {
                 id: 'act-10',
                 title: 'Malam Anugerah & Apresiasi Kolej (MAAK 26/27)',
+                startDate: '2027-05-08',
+                endDate: '2027-05-08',
+                isAllDay: false,
+                startTime: '20:00',
+                endTime: '23:30',
                 date: '2027-05-08',
                 time: '8:00 Malam - 11:30 Malam',
                 location: 'Dewan Canselor Utama',
@@ -1261,9 +1349,242 @@
         ];
 
         /* ===================================================================
-           2. STATE APLIKASI & SINKRONISASI CLOUD FIRESTORE
+           2. UTILITI TARIKH, MASA, SEPANJANG HARI & NORMALISASI DATA
            =================================================================== */
-        let activities = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+        function formatMalayDate(dateStr) {
+            if (!dateStr) return '-';
+            const parts = String(dateStr).split('-');
+            if (parts.length !== 3) return dateStr;
+            const y = parseInt(parts[0], 10);
+            const m = parseInt(parts[1], 10);
+            const d = parseInt(parts[2], 10);
+            if (!y || !m || !d || !MALAY_MONTHS[m - 1]) return dateStr;
+            return `${d} ${MALAY_MONTHS[m - 1]} ${y}`;
+        }
+
+        function formatDateRange(act) {
+            const start = act.startDate || act.date || '';
+            const end = act.endDate || start;
+            if (!start) return '-';
+            if (start === end) return formatMalayDate(start);
+
+            const [sy, sm, sd] = start.split('-').map(Number);
+            const [ey, em, ed] = end.split('-').map(Number);
+            if (!sy || !sm || !sd || !ey || !em || !ed) return `${start} - ${end}`;
+
+            if (sy === ey && sm === em) {
+                return `${sd} - ${ed} ${MALAY_MONTHS[sm - 1]} ${sy}`;
+            }
+            if (sy === ey) {
+                return `${sd} ${MALAY_MONTHS[sm - 1]} - ${ed} ${MALAY_MONTHS[em - 1]} ${sy}`;
+            }
+            return `${sd} ${MALAY_MONTHS[sm - 1]} ${sy} - ${ed} ${MALAY_MONTHS[em - 1]} ${ey}`;
+        }
+
+        function formatMalayTime(hhmm) {
+            if (!hhmm || typeof hhmm !== 'string') return '';
+            const match = hhmm.trim().match(/^(\d{1,2}):(\d{2})$/);
+            if (!match) return hhmm;
+            const h = parseInt(match[1], 10);
+            const m = match[2];
+            if (h === 0) {
+                return m === '00' ? '12:00 Tengah Malam' : `12:${m} Pagi`;
+            }
+            if (h < 12) return `${h}:${m} Pagi`;
+            if (h === 12) return `12:${m} Tengah Hari`;
+            if (h < 19) return `${h - 12}:${m} Petang`;
+            return `${h - 12}:${m} Malam`;
+        }
+
+        function parseMalayTimeToken(token) {
+            if (!token || typeof token !== 'string') return '';
+            const cleaned = token.trim();
+            const m24 = cleaned.match(/^(\d{1,2}):(\d{2})$/);
+            if (m24) {
+                const hh = parseInt(m24[1], 10);
+                if (hh >= 0 && hh <= 23) {
+                    return `${String(hh).padStart(2, '0')}:${m24[2]}`;
+                }
+            }
+            const mMy = cleaned.match(/^(\d{1,2}):(\d{2})\s*(pagi|tengah\s*hari|petang|malam|tengah\s*malam|am|pm)$/i);
+            if (!mMy) return '';
+            let h = parseInt(mMy[1], 10);
+            const mm = mMy[2];
+            const period = mMy[3].toLowerCase().replace(/\s+/g, ' ');
+            if (period === 'tengah malam') {
+                h = h === 12 ? 0 : h;
+            } else if (period === 'pagi' || period === 'am') {
+                if (h === 12) h = 0;
+            } else if (period === 'tengah hari') {
+                if (h < 12) h += 12;
+            } else if (period === 'petang' || period === 'malam' || period === 'pm') {
+                if (h < 12) h += 12;
+            }
+            return `${String(h).padStart(2, '0')}:${mm}`;
+        }
+
+        function formatTimeDisplay(act) {
+            if (act.isAllDay) return 'Sepanjang Hari';
+            if (act.startTime && act.endTime) {
+                return `${formatMalayTime(act.startTime)} - ${formatMalayTime(act.endTime)}`;
+            }
+            if (act.startTime) return formatMalayTime(act.startTime);
+            if (act.time) return act.time;
+            return 'Sepanjang Hari';
+        }
+
+        function normalizeActivity(raw) {
+            const startDate = raw.startDate || raw.date || '';
+            let endDate = raw.endDate || startDate;
+            if (startDate && endDate && endDate < startDate) endDate = startDate;
+
+            let isAllDay = false;
+            if (typeof raw.isAllDay === 'boolean') {
+                isAllDay = raw.isAllDay;
+            } else if (typeof raw.time === 'string' && raw.time.trim().toLowerCase() === 'sepanjang hari') {
+                isAllDay = true;
+            }
+
+            let startTime = isAllDay ? '' : (raw.startTime || '');
+            let endTime = isAllDay ? '' : (raw.endTime || '');
+
+            if (!isAllDay && (!startTime || !endTime) && typeof raw.time === 'string') {
+                const parts = raw.time.split(/\s*[-–]\s*/);
+                if (parts.length >= 2) {
+                    if (!startTime) startTime = parseMalayTimeToken(parts[0]);
+                    if (!endTime) endTime = parseMalayTimeToken(parts[1]);
+                } else if (parts.length === 1 && !startTime) {
+                    startTime = parseMalayTimeToken(parts[0]);
+                }
+            }
+
+            const normalized = {
+                ...raw,
+                startDate,
+                endDate,
+                isAllDay,
+                startTime,
+                endTime,
+                date: startDate
+            };
+            normalized.time = formatTimeDisplay(normalized);
+            return normalized;
+        }
+
+        function getMonthYearKey(dateStr) {
+            if (!dateStr) return '-';
+            const parts = String(dateStr).split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${MALAY_MONTHS[parseInt(parts[1], 10) - 1]} ${parseInt(parts[0], 10)}`;
+        }
+
+        function getSortKey(actOrDate) {
+            if (!actOrDate) return 0;
+            if (typeof actOrDate === 'string') {
+                return new Date(actOrDate + 'T00:00:00').getTime();
+            }
+            const d = actOrDate.startDate || actOrDate.date || '1970-01-01';
+            const t = (!actOrDate.isAllDay && actOrDate.startTime) ? actOrDate.startTime : '00:00';
+            return new Date(`${d}T${t}:00`).getTime();
+        }
+
+        function getActivityStartMs(act) {
+            const d = act.startDate || act.date;
+            if (!d) return 0;
+            const t = (!act.isAllDay && act.startTime) ? act.startTime : '00:00';
+            return new Date(`${d}T${t}:00`).getTime();
+        }
+
+        function getActivityEndMs(act) {
+            const d = act.endDate || act.startDate || act.date;
+            if (!d) return 0;
+            const t = (!act.isAllDay && act.endTime) ? act.endTime : '23:59';
+            return new Date(`${d}T${t}:59`).getTime();
+        }
+
+        function activityOccursOnDate(act, dateStr) {
+            const start = act.startDate || act.date || '';
+            const end = act.endDate || start;
+            return Boolean(start) && dateStr >= start && dateStr <= end;
+        }
+
+        function activityOccursInMonth(act, year, monthZeroBased) {
+            const start = act.startDate || act.date || '';
+            const end = act.endDate || start;
+            if (!start) return false;
+            const lastDay = new Date(year, monthZeroBased + 1, 0).getDate();
+            const monthStart = `${year}-${String(monthZeroBased + 1).padStart(2, '0')}-01`;
+            const monthEnd = `${year}-${String(monthZeroBased + 1).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+            return start <= monthEnd && end >= monthStart;
+        }
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getFallbackImage(text = 'Program JPKK') {
+            return `https://placehold.co/800x500/0f172a/fbbf24?text=${encodeURIComponent(text).replace(/'/g, '%27')}`;
+        }
+
+        function getFallbackAvatar(name = 'JP') {
+            const initials = String(name).split(' ').filter(Boolean).map(w => w[0]).join('').substring(0, 2).toUpperCase() || 'JP';
+            return createInitialAvatarSvg(initials, '#4c1d95');
+        }
+
+        function approxBytes(str) {
+            return new Blob([str || '']).size;
+        }
+
+        function compressImageFile(file, { maxWidth = 960, maxHeight = 720, quality = 0.72, keepTransparency = false } = {}) {
+            return new Promise((resolve, reject) => {
+                if (file.type === 'image/svg+xml') {
+                    const reader = new FileReader();
+                    reader.onload = e => resolve(e.target.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        let { width, height } = img;
+                        const scale = Math.min(1, maxWidth / width, maxHeight / height);
+                        width = Math.max(1, Math.round(width * scale));
+                        height = Math.max(1, Math.round(height * scale));
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const mime = keepTransparency ? 'image/webp' : 'image/jpeg';
+                        let dataUrl = canvas.toDataURL(mime, quality);
+                        if (keepTransparency && !dataUrl.startsWith('data:image/webp')) {
+                            dataUrl = canvas.toDataURL('image/png');
+                        }
+                        resolve(dataUrl);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /* ===================================================================
+           3. STATE APLIKASI & SINKRONISASI CLOUD FIRESTORE
+           =================================================================== */
+        let activities = DEFAULT_ACTIVITIES.map(normalizeActivity);
         let aboutData = JSON.parse(JSON.stringify(DEFAULT_ABOUT));
         let teamMembers = JSON.parse(JSON.stringify(DEFAULT_TEAM));
         let socialLinks = JSON.parse(JSON.stringify(DEFAULT_SOCIALS));
@@ -1323,11 +1644,11 @@
             onSnapshot(collection(db, 'activities'), (snapshot) => {
                 activitiesSnapshotEmpty = snapshot.empty;
                 if (!snapshot.empty) {
-                    activities = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
+                    activities = snapshot.docs.map(docSnap => normalizeActivity({ id: docSnap.id, ...docSnap.data() }));
                 } else if (cloudInitialized) {
                     activities = [];
                 } else {
-                    activities = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+                    activities = DEFAULT_ACTIVITIES.map(normalizeActivity);
                 }
 
                 renderPublicTakwim();
@@ -1412,7 +1733,7 @@
         }
 
         /* ===================================================================
-           3. RANTAIAN FALLBACK LOGO, SLOGAN & PAUTAN SOSIAL GLOBAL
+           4. RANTAIAN FALLBACK LOGO, SLOGAN & PAUTAN SOSIAL GLOBAL
            =================================================================== */
         function handleLogoFallback(imgEl) {
             const step = Number(imgEl.dataset.fallbackStep || '0');
@@ -1455,88 +1776,6 @@
             Object.entries(map).forEach(([key, elId]) => {
                 const el = document.getElementById(elId);
                 if (el && socialLinks[key]) el.href = safeHttpUrl(socialLinks[key]);
-            });
-        }
-
-        /* ===================================================================
-           4. FUNGSI UTILITI, ESCAPING & PEMAMPATAN IMEJ
-           =================================================================== */
-        function formatMalayDate(dateStr) {
-            if (!dateStr) return '-';
-            const parts = dateStr.split('-');
-            if (parts.length !== 3) return dateStr;
-            return `${parseInt(parts[2], 10)} ${MALAY_MONTHS[parseInt(parts[1], 10) - 1]} ${parseInt(parts[0], 10)}`;
-        }
-
-        function getMonthYearKey(dateStr) {
-            const parts = dateStr.split('-');
-            return `${MALAY_MONTHS[parseInt(parts[1], 10) - 1]} ${parseInt(parts[0], 10)}`;
-        }
-
-        function getSortKey(dateStr) {
-            return new Date(dateStr + 'T00:00:00').getTime();
-        }
-
-        function escapeHtml(text) {
-            if (text === null || text === undefined) return '';
-            return String(text)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function getFallbackImage(text = 'Program JPKK') {
-            return `https://placehold.co/800x500/0f172a/fbbf24?text=${encodeURIComponent(text).replace(/'/g, '%27')}`;
-        }
-
-        function getFallbackAvatar(name = 'JP') {
-            const initials = String(name).split(' ').filter(Boolean).map(w => w[0]).join('').substring(0, 2).toUpperCase() || 'JP';
-            return createInitialAvatarSvg(initials, '#4c1d95');
-        }
-
-        function approxBytes(str) {
-            return new Blob([str || '']).size;
-        }
-
-        function compressImageFile(file, { maxWidth = 960, maxHeight = 720, quality = 0.72, keepTransparency = false } = {}) {
-            return new Promise((resolve, reject) => {
-                if (file.type === 'image/svg+xml') {
-                    const reader = new FileReader();
-                    reader.onload = e => resolve(e.target.result);
-                    reader.onerror = reject;
-                    reader.readAsDataURL(file);
-                    return;
-                }
-
-                const reader = new FileReader();
-                reader.onerror = reject;
-                reader.onload = e => {
-                    const img = new Image();
-                    img.onerror = reject;
-                    img.onload = () => {
-                        let { width, height } = img;
-                        const scale = Math.min(1, maxWidth / width, maxHeight / height);
-                        width = Math.max(1, Math.round(width * scale));
-                        height = Math.max(1, Math.round(height * scale));
-
-                        const canvas = document.createElement('canvas');
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-
-                        const mime = keepTransparency ? 'image/webp' : 'image/jpeg';
-                        let dataUrl = canvas.toDataURL(mime, quality);
-                        if (keepTransparency && !dataUrl.startsWith('data:image/webp')) {
-                            dataUrl = canvas.toDataURL('image/png');
-                        }
-                        resolve(dataUrl);
-                    };
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
             });
         }
 
@@ -1737,14 +1976,12 @@
             const container = document.getElementById('spotlight-container');
             if (countdownInterval) clearInterval(countdownInterval);
 
-            const now = new Date();
-            now.setHours(0, 0, 0, 0);
-
+            const nowMs = Date.now();
             const upcoming = activities
                 .filter(a => a.status === 'Akan Datang')
-                .sort((a, b) => getSortKey(a.date) - getSortKey(b.date));
+                .sort((a, b) => getSortKey(a) - getSortKey(b));
 
-            const nearest = upcoming.find(a => getSortKey(a.date) >= now.getTime()) || upcoming[0];
+            const nearest = upcoming.find(a => getActivityEndMs(a) >= nowMs) || upcoming[0];
 
             if (!nearest) {
                 container.innerHTML = `
@@ -1756,6 +1993,10 @@
                 return;
             }
 
+            const startMs = getActivityStartMs(nearest);
+            const endMs = getActivityEndMs(nearest);
+            const isOngoing = nowMs >= startMs && nowMs <= endMs;
+
             container.innerHTML = `
                 <div class="bg-white rounded-3xl shadow-md border border-gold-500/30 overflow-hidden">
                     <div class="grid grid-cols-1 lg:grid-cols-12">
@@ -1764,8 +2005,8 @@
                                  onerror="this.src='${getFallbackImage(nearest.title)}'"
                                  class="w-full h-full object-cover">
                             <div class="absolute top-4 left-4">
-                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-500 text-navy-950 text-xs font-extrabold shadow-lg uppercase tracking-wide">
-                                    <i class="fa-solid fa-fire"></i> Aktiviti Terdekat
+                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full ${isOngoing ? 'bg-emerald-500 text-white' : 'bg-gold-500 text-navy-950'} text-xs font-extrabold shadow-lg uppercase tracking-wide">
+                                    <i class="fa-solid ${isOngoing ? 'fa-bolt' : 'fa-fire'}"></i> ${isOngoing ? 'Sedang Berlangsung' : 'Aktiviti Terdekat'}
                                 </span>
                             </div>
                         </div>
@@ -1776,7 +2017,8 @@
                                     <span class="px-3 py-1 rounded-lg bg-royal-50 text-royal-900 text-xs font-bold">
                                         <i class="fa-solid fa-tag mr-1 text-gold-600"></i>${escapeHtml(nearest.biro)}
                                     </span>
-                                    <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Akan Datang</span>
+                                    <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">${escapeHtml(nearest.status)}</span>
+                                    ${nearest.isAllDay ? `<span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold"><i class="fa-solid fa-sun mr-1"></i>Sepanjang Hari</span>` : ''}
                                 </div>
                                 <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 leading-tight mb-3">
                                     ${escapeHtml(nearest.title)}
@@ -1787,15 +2029,15 @@
 
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-100 mb-6">
                                     <div class="flex items-center gap-2">
-                                        <i class="fa-solid fa-calendar text-gold-600 w-4"></i>
-                                        <span class="font-semibold">${formatMalayDate(nearest.date)}</span>
+                                        <i class="fa-solid fa-calendar text-gold-600 w-4 flex-shrink-0"></i>
+                                        <span class="font-semibold">${escapeHtml(formatDateRange(nearest))}</span>
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        <i class="fa-solid fa-clock text-gold-600 w-4"></i>
-                                        <span class="font-semibold">${escapeHtml(nearest.time)}</span>
+                                        <i class="fa-solid fa-clock text-gold-600 w-4 flex-shrink-0"></i>
+                                        <span class="font-semibold">${escapeHtml(formatTimeDisplay(nearest))}</span>
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        <i class="fa-solid fa-location-dot text-gold-600 w-4"></i>
+                                        <i class="fa-solid fa-location-dot text-gold-600 w-4 flex-shrink-0"></i>
                                         <span class="font-semibold truncate">${escapeHtml(nearest.location)}</span>
                                     </div>
                                 </div>
@@ -1829,9 +2071,8 @@
                     </div>
                 </div>`;
 
-            const targetTime = new Date(nearest.date + 'T08:00:00').getTime();
             function updateCountdown() {
-                const diff = targetTime - new Date().getTime();
+                const diff = startMs - Date.now();
                 const dEl = document.getElementById('cd-days');
                 const hEl = document.getElementById('cd-hours');
                 const mEl = document.getElementById('cd-mins');
@@ -1874,8 +2115,6 @@
             calendarMonth += delta;
             if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
             else if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
-            if (calendarYear < 2026) { calendarYear = 2026; calendarMonth = 0; }
-            if (calendarYear > 2027) { calendarYear = 2027; calendarMonth = 11; }
             selectedCalendarDate = null;
             renderCalendar();
         }
@@ -1890,18 +2129,9 @@
 
             for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div class="h-11 sm:h-12"></div>`;
 
-            const monthEvents = {};
-            activities.forEach(act => {
-                const [y, m, d] = act.date.split('-').map(Number);
-                if (y === calendarYear && (m - 1) === calendarMonth) {
-                    if (!monthEvents[d]) monthEvents[d] = [];
-                    monthEvents[d].push(act);
-                }
-            });
-
             for (let day = 1; day <= daysInMonth; day++) {
                 const dateStr = `${calendarYear}-${String(calendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-                const dayActs = monthEvents[day] || [];
+                const dayActs = activities.filter(act => activityOccursOnDate(act, dateStr));
                 const hasUpcoming = dayActs.some(a => a.status === 'Akan Datang');
                 const hasCompleted = dayActs.some(a => a.status === 'Telah Selesai');
                 const isSelected = selectedCalendarDate === dateStr;
@@ -1936,14 +2166,13 @@
             let filtered = [];
             if (selectedCalendarDate) {
                 label.textContent = formatMalayDate(selectedCalendarDate);
-                filtered = activities.filter(a => a.date === selectedCalendarDate);
+                filtered = activities.filter(a => activityOccursOnDate(a, selectedCalendarDate));
             } else {
                 label.textContent = `Program ${MALAY_MONTHS[calendarMonth]} ${calendarYear}`;
-                filtered = activities.filter(a => {
-                    const [y, m] = a.date.split('-').map(Number);
-                    return y === calendarYear && (m - 1) === calendarMonth;
-                });
+                filtered = activities.filter(a => activityOccursInMonth(a, calendarYear, calendarMonth));
             }
+
+            filtered.sort((a, b) => getSortKey(a) - getSortKey(b));
 
             if (filtered.length === 0) {
                 list.innerHTML = `
@@ -1956,20 +2185,21 @@
 
             list.innerHTML = filtered.map(act => `
                 <div onclick="openActivityModal('${escapeHtml(act.id)}')" class="p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 cursor-pointer transition">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                         <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${act.status === 'Akan Datang' ? 'bg-gold-500 text-navy-950' : 'bg-emerald-500 text-white'}">
                             ${escapeHtml(act.status)}
                         </span>
-                        <span class="text-xs text-slate-300">${formatMalayDate(act.date)}</span>
+                        <span class="text-xs text-slate-300">${escapeHtml(formatDateRange(act))}</span>
                     </div>
                     <h5 class="font-bold text-sm text-white leading-snug">${escapeHtml(act.title)}</h5>
-                    <p class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-location-dot text-gold-400 mr-1"></i>${escapeHtml(act.location)}</p>
+                    <p class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-clock text-gold-400 mr-1"></i>${escapeHtml(formatTimeDisplay(act))}</p>
+                    <p class="text-xs text-slate-300 mt-0.5"><i class="fa-solid fa-location-dot text-gold-400 mr-1"></i>${escapeHtml(act.location)}</p>
                 </div>`).join('');
         }
 
         function renderTimeline() {
             const container = document.getElementById('timeline-container');
-            const sorted = [...activities].sort((a, b) => getSortKey(a.date) - getSortKey(b.date));
+            const sorted = [...activities].sort((a, b) => getSortKey(a) - getSortKey(b));
             if (sorted.length === 0) {
                 container.innerHTML = `<p class="text-slate-500 text-sm pl-6">Tiada aktiviti untuk dipaparkan.</p>`;
                 return;
@@ -1982,7 +2212,7 @@
                         <div onclick="openActivityModal('${escapeHtml(act.id)}')" class="bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-royal-600 rounded-2xl p-4 sm:p-5 transition cursor-pointer shadow-sm">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                                 <span class="text-xs font-extrabold text-royal-900 bg-royal-50 px-3 py-1 rounded-lg">
-                                    <i class="fa-solid fa-calendar-day mr-1 text-gold-600"></i>${formatMalayDate(act.date)}
+                                    <i class="fa-solid fa-calendar-day mr-1 text-gold-600"></i>${escapeHtml(formatDateRange(act))}
                                 </span>
                                 <span class="text-xs font-bold px-3 py-1 rounded-full ${isUpcoming ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
                                     ${escapeHtml(act.status)}
@@ -1991,7 +2221,7 @@
                             <h4 class="text-base sm:text-lg font-extrabold text-navy-900">${escapeHtml(act.title)}</h4>
                             <p class="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-2">${escapeHtml(act.description)}</p>
                             <div class="flex flex-wrap gap-4 mt-3 text-xs text-slate-500 font-medium">
-                                <span><i class="fa-solid fa-clock text-gold-600 mr-1"></i>${escapeHtml(act.time)}</span>
+                                <span><i class="fa-solid fa-clock text-gold-600 mr-1"></i>${escapeHtml(formatTimeDisplay(act))}</span>
                                 <span><i class="fa-solid fa-location-dot text-gold-600 mr-1"></i>${escapeHtml(act.location)}</span>
                             </div>
                         </div>
@@ -2002,8 +2232,8 @@
         function populateMonthFilter() {
             const select = document.getElementById('filter-month');
             const currentVal = select.value;
-            const sorted = [...activities].sort((a, b) => getSortKey(a.date) - getSortKey(b.date));
-            const months = [...new Set(sorted.map(a => getMonthYearKey(a.date)))];
+            const sorted = [...activities].sort((a, b) => getSortKey(a) - getSortKey(b));
+            const months = [...new Set(sorted.map(a => getMonthYearKey(a.startDate || a.date)))];
 
             select.innerHTML = `<option value="ALL">Semua Bulan</option>` +
                 months.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
@@ -2030,8 +2260,11 @@
                         </div>
                     </div>
                     <div class="p-5 flex flex-col flex-grow">
-                        <div class="text-xs font-bold text-gold-600 mb-1.5 flex items-center gap-1.5">
-                            <i class="fa-solid fa-calendar-days"></i> ${formatMalayDate(act.date)}
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold mb-1.5">
+                            <span class="text-gold-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-days"></i> ${escapeHtml(formatDateRange(act))}
+                            </span>
+                            ${act.isAllDay ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold">Sepanjang Hari</span>` : ''}
                         </div>
                         <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-royal-700 transition leading-snug mb-2">
                             ${escapeHtml(act.title)}
@@ -2055,10 +2288,10 @@
                     </div>`;
                 return;
             }
-            const sorted = [...list].sort((a, b) => getSortKey(a.date) - getSortKey(b.date));
+            const sorted = [...list].sort((a, b) => getSortKey(a) - getSortKey(b));
             const grouped = {};
             sorted.forEach(act => {
-                const key = getMonthYearKey(act.date);
+                const key = getMonthYearKey(act.startDate || act.date);
                 if (!grouped[key]) grouped[key] = [];
                 grouped[key].push(act);
             });
@@ -2085,7 +2318,7 @@
                 const matchText = act.title.toLowerCase().includes(query) ||
                                   act.description.toLowerCase().includes(query) ||
                                   act.biro.toLowerCase().includes(query);
-                const matchMonth = selectedMonth === 'ALL' || getMonthYearKey(act.date) === selectedMonth;
+                const matchMonth = selectedMonth === 'ALL' || getMonthYearKey(act.startDate || act.date) === selectedMonth;
                 const matchStatus = selectedStatus === 'ALL' || act.status === selectedStatus;
                 return matchText && matchMonth && matchStatus;
             });
@@ -2205,6 +2438,7 @@
             const act = activities.find(a => a.id === id);
             if (!act) return;
             const isUpcoming = act.status === 'Akan Datang';
+            const sameDay = !act.endDate || act.startDate === act.endDate;
             document.getElementById('activity-modal-content').innerHTML = `
                 <div class="relative h-64 sm:h-72 bg-navy-900">
                     <img src="${escapeHtml(act.image)}" alt="${escapeHtml(act.title)}"
@@ -2219,12 +2453,12 @@
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mb-4">${escapeHtml(act.title)}</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/70 mb-6 text-sm">
                         <div>
-                            <span class="block text-[11px] uppercase font-bold text-slate-400">Tarikh</span>
-                            <span class="font-bold text-navy-900"><i class="fa-solid fa-calendar text-gold-600 mr-1.5"></i>${formatMalayDate(act.date)}</span>
+                            <span class="block text-[11px] uppercase font-bold text-slate-400">${sameDay ? 'Tarikh' : 'Tarikh Mula - Tamat'}</span>
+                            <span class="font-bold text-navy-900"><i class="fa-solid fa-calendar text-gold-600 mr-1.5"></i>${escapeHtml(formatDateRange(act))}</span>
                         </div>
                         <div>
                             <span class="block text-[11px] uppercase font-bold text-slate-400">Masa</span>
-                            <span class="font-bold text-navy-900"><i class="fa-solid fa-clock text-gold-600 mr-1.5"></i>${escapeHtml(act.time)}</span>
+                            <span class="font-bold text-navy-900"><i class="fa-solid ${act.isAllDay ? 'fa-sun' : 'fa-clock'} text-gold-600 mr-1.5"></i>${escapeHtml(formatTimeDisplay(act))}</span>
                         </div>
                         <div>
                             <span class="block text-[11px] uppercase font-bold text-slate-400">Lokasi</span>
@@ -2255,6 +2489,47 @@
             });
             document.getElementById(`admin-panel-${tab}`).classList.remove('hidden');
             document.getElementById(`admin-tab-${tab}`).className = 'px-5 py-3 rounded-xl text-sm font-bold bg-royal-900 text-white shadow transition flex items-center gap-2';
+        }
+
+        function handleStartDateChange() {
+            const startInput = document.getElementById('act-start-date');
+            const endInput = document.getElementById('act-end-date');
+            if (!startInput || !endInput) return;
+            const startVal = startInput.value;
+            if (startVal) {
+                endInput.min = startVal;
+                if (!endInput.value || endInput.value < startVal) {
+                    endInput.value = startVal;
+                }
+            } else {
+                endInput.min = '';
+            }
+        }
+
+        function toggleAllDayFields() {
+            const isAllDay = document.getElementById('act-all-day').checked;
+            const wrap = document.getElementById('act-time-fields-wrap');
+            const startTimeInput = document.getElementById('act-start-time');
+            const endTimeInput = document.getElementById('act-end-time');
+            const note = document.getElementById('act-all-day-note');
+
+            if (isAllDay) {
+                startTimeInput.disabled = true;
+                endTimeInput.disabled = true;
+                startTimeInput.required = false;
+                endTimeInput.required = false;
+                startTimeInput.value = '';
+                endTimeInput.value = '';
+                wrap.classList.add('opacity-50');
+                note.classList.remove('hidden');
+            } else {
+                startTimeInput.disabled = false;
+                endTimeInput.disabled = false;
+                startTimeInput.required = true;
+                endTimeInput.required = true;
+                wrap.classList.remove('opacity-50');
+                note.classList.add('hidden');
+            }
         }
 
         function populateAboutFormFields() {
@@ -2327,7 +2602,7 @@
         function renderAdminActivitiesList() {
             const container = document.getElementById('admin-activities-list');
             document.getElementById('admin-act-count').textContent = activities.length;
-            const sorted = [...activities].sort((a, b) => getSortKey(a.date) - getSortKey(b.date));
+            const sorted = [...activities].sort((a, b) => getSortKey(a) - getSortKey(b));
 
             if (sorted.length === 0) {
                 container.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">Tiada aktiviti direkodkan.</p>`;
@@ -2340,12 +2615,15 @@
                              onerror="this.src='${getFallbackImage(act.title)}'"
                              class="w-16 h-16 rounded-xl object-cover flex-shrink-0 border border-slate-200">
                         <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
                                 <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${act.status === 'Akan Datang' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${escapeHtml(act.status)}</span>
-                                <span class="text-xs font-semibold text-slate-500">${formatMalayDate(act.date)}</span>
+                                ${act.isAllDay ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">Sepanjang Hari</span>` : ''}
+                                <span class="text-xs font-semibold text-slate-500">${escapeHtml(formatDateRange(act))}</span>
                             </div>
                             <h4 class="font-bold text-navy-900 text-sm truncate">${escapeHtml(act.title)}</h4>
-                            <p class="text-xs text-slate-500 truncate">${escapeHtml(act.biro)} &bull; ${escapeHtml(act.location)}</p>
+                            <p class="text-xs text-slate-500 truncate">
+                                <i class="fa-solid ${act.isAllDay ? 'fa-sun' : 'fa-clock'} text-gold-600 mr-1"></i>${escapeHtml(formatTimeDisplay(act))} &bull; ${escapeHtml(act.location)}
+                            </p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 self-end sm:self-center flex-shrink-0">
@@ -2357,15 +2635,52 @@
 
         async function handleActivitySubmit(e) {
             e.preventDefault();
-            if (!db) return;
+            if (!db) {
+                showToast('Firebase belum dikonfigurasi. Sila tampal firebaseConfig terlebih dahulu.', 'error');
+                return;
+            }
 
             const idInput = document.getElementById('act-id').value;
             const id = idInput || ('act-' + Date.now());
             const title = document.getElementById('act-title').value.trim();
+            const startDate = document.getElementById('act-start-date').value;
+            const endDate = document.getElementById('act-end-date').value;
+            const isAllDay = document.getElementById('act-all-day').checked;
+            const startTime = isAllDay ? '' : document.getElementById('act-start-time').value;
+            const endTime = isAllDay ? '' : document.getElementById('act-end-time').value;
+
+            if (!startDate || !endDate) {
+                showToast('Sila pilih tarikh mula dan tarikh tamat program.', 'error');
+                return;
+            }
+            if (endDate < startDate) {
+                showToast('Tarikh tamat tidak boleh lebih awal daripada tarikh mula.', 'error');
+                return;
+            }
+            if (!isAllDay) {
+                if (!startTime || !endTime) {
+                    showToast('Sila isi masa mula dan masa tamat, atau tandakan Sepanjang Hari.', 'error');
+                    return;
+                }
+                if (startDate === endDate && endTime <= startTime) {
+                    showToast('Masa tamat mesti selepas masa mula bagi program satu hari.', 'error');
+                    return;
+                }
+            }
+
+            const timeDisplay = isAllDay
+                ? 'Sepanjang Hari'
+                : `${formatMalayTime(startTime)} - ${formatMalayTime(endTime)}`;
+
             const payload = {
                 title,
-                date: document.getElementById('act-date').value,
-                time: document.getElementById('act-time').value.trim(),
+                startDate,
+                endDate,
+                isAllDay,
+                startTime,
+                endTime,
+                date: startDate,
+                time: timeDisplay,
                 location: document.getElementById('act-location').value.trim(),
                 biro: document.getElementById('act-biro').value.trim(),
                 status: document.getElementById('act-status').value,
@@ -2374,7 +2689,7 @@
             };
 
             if (approxBytes(JSON.stringify(payload)) > 900 * 1024) {
-                showToast('Saiz data aktiviti melebihi had Firestore (1 MiB). Gunakan URL imej lebih kecil.', 'error');
+                showToast('Saiz data aktiviti terlalu besar untuk disimpan. Gunakan URL imej lebih kecil.', 'error');
                 return;
             }
 
@@ -2394,16 +2709,27 @@
         function editActivity(id) {
             const act = activities.find(a => a.id === id);
             if (!act) return;
-            document.getElementById('act-id').value = act.id;
-            document.getElementById('act-title').value = act.title;
-            document.getElementById('act-date').value = act.date;
-            document.getElementById('act-time').value = act.time;
-            document.getElementById('act-location').value = act.location;
-            document.getElementById('act-biro').value = act.biro;
-            document.getElementById('act-status').value = act.status;
-            document.getElementById('act-desc').value = act.description;
-            document.getElementById('act-image-url').value = act.image;
-            updateImagePreview(act.image, 'act-image-preview');
+            const norm = normalizeActivity(act);
+
+            document.getElementById('act-id').value = norm.id;
+            document.getElementById('act-title').value = norm.title;
+            document.getElementById('act-start-date').value = norm.startDate || '';
+            document.getElementById('act-end-date').value = norm.endDate || norm.startDate || '';
+            document.getElementById('act-end-date').min = norm.startDate || '';
+
+            document.getElementById('act-all-day').checked = Boolean(norm.isAllDay);
+            toggleAllDayFields();
+            if (!norm.isAllDay) {
+                document.getElementById('act-start-time').value = norm.startTime || '';
+                document.getElementById('act-end-time').value = norm.endTime || '';
+            }
+
+            document.getElementById('act-location').value = norm.location;
+            document.getElementById('act-biro').value = norm.biro;
+            document.getElementById('act-status').value = norm.status;
+            document.getElementById('act-desc').value = norm.description;
+            document.getElementById('act-image-url').value = norm.image;
+            updateImagePreview(norm.image, 'act-image-preview');
             document.getElementById('activity-form-title').textContent = 'Kemas Kini Aktiviti';
             document.getElementById('act-submit-label').textContent = 'Kemas Kini Aktiviti';
             document.getElementById('btn-cancel-activity-edit').classList.remove('hidden');
@@ -2413,6 +2739,10 @@
         function resetActivityForm() {
             document.getElementById('activity-form').reset();
             document.getElementById('act-id').value = '';
+            document.getElementById('act-end-date').min = '';
+            document.getElementById('act-all-day').checked = false;
+            toggleAllDayFields();
+            document.getElementById('act-image-file').value = '';
             document.getElementById('act-image-preview-wrap').classList.add('hidden');
             document.getElementById('activity-form-title').textContent = 'Tambah Aktiviti Baharu';
             document.getElementById('act-submit-label').textContent = 'Simpan Aktiviti';
@@ -2488,7 +2818,7 @@
                 ? { team: updatedTeam }
                 : { ...aboutData, team: updatedTeam };
             if (approxBytes(JSON.stringify(payload)) > 900 * 1024) {
-                showToast('Jumlah saiz profil pasukan melebihi had Firestore (1 MiB). Gunakan URL gambar profil.', 'error');
+                showToast('Jumlah saiz profil pasukan terlalu besar. Gunakan URL gambar profil.', 'error');
                 return false;
             }
             await setDoc(doc(db, 'siteContent', 'about'), payload, { merge: true });
@@ -2548,6 +2878,7 @@
         function resetTeamForm() {
             document.getElementById('team-form').reset();
             document.getElementById('team-id').value = '';
+            document.getElementById('team-image-file').value = '';
             document.getElementById('team-image-preview-wrap').classList.add('hidden');
             document.getElementById('team-form-title').textContent = 'Tambah Ahli Pasukan';
             document.getElementById('team-submit-label').textContent = 'Simpan Ahli Pasukan';
@@ -2653,12 +2984,11 @@
         async function seedDefaultDataToFirestore() {
             if (!db) return;
             try {
-                // Padam semua aktiviti sedia ada sebelum menulis data asal
                 const existing = await getDocs(collection(db, 'activities'));
                 await Promise.all(existing.docs.map(d => deleteDoc(doc(db, 'activities', d.id))));
 
                 await Promise.all(DEFAULT_ACTIVITIES.map(act => {
-                    const { id, ...fields } = act;
+                    const { id, ...fields } = normalizeActivity(act);
                     return setDoc(doc(db, 'activities', id), fields);
                 }));
 
@@ -2763,6 +3093,8 @@
             openActivityModal,
             closeActivityModal,
             switchAdminTab,
+            handleStartDateChange,
+            toggleAllDayFields,
             handleImageUpload,
             updateImagePreview,
             handleActivitySubmit,
