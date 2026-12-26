@@ -484,9 +484,12 @@
                                 <i class="fa-solid fa-shield-halved"></i> Mod Pentadbir Aktif
                             </span>
                             <span id="admin-logged-email" class="text-xs text-slate-300 bg-white/10 px-3 py-1 rounded-full"></span>
+                            <span id="firestore-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
+                                <i class="fa-solid fa-cloud"></i> Firebase Cloud
+                            </span>
                         </div>
                         <h1 class="text-2xl sm:text-3xl font-extrabold">Panel Pengurusan Admin JPKK</h1>
-                        <p class="text-slate-300 text-sm mt-1">Urus takwim aktiviti, maklumat Tentang Kami, ahli pasukan, logo rasmi, media sosial, dan akaun admin.</p>
+                        <p class="text-slate-300 text-sm mt-1">Semua perubahan disimpan secara masa nyata ke Cloud Firestore untuk semua pelawat.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <button onclick="switchView('takwim')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-navy-950 hover:bg-slate-100 transition flex items-center gap-2">
@@ -500,6 +503,20 @@
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <!-- Banner Muat Naik Data Awal jika Firestore masih kosong -->
+                <div id="firestore-seed-banner" class="hidden mb-6 p-5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-database text-amber-600 text-xl mt-0.5"></i>
+                        <div>
+                            <h3 class="font-extrabold text-amber-950 text-sm">Pangkalan data Firestore masih kosong</h3>
+                            <p class="text-xs text-amber-800 mt-0.5">Muat naik 10 aktiviti sampel, maklumat Tentang Kami, 6 ahli pasukan, dan pautan media sosial lalai ke Cloud Firestore supaya anda boleh mengeditnya terus.</p>
+                        </div>
+                    </div>
+                    <button onclick="seedDefaultDataToFirestore()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs whitespace-nowrap shadow transition">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Muat Naik Data Awal
+                    </button>
+                </div>
+
                 <!-- 3 Tab Pengurusan Admin -->
                 <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-200 pb-4">
                     <button onclick="switchAdminTab('activities')" id="admin-tab-activities" class="px-5 py-3 rounded-xl text-sm font-bold bg-royal-900 text-white shadow transition flex items-center gap-2">
@@ -568,8 +585,8 @@
                                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                                     <label class="block text-xs font-bold text-navy-900 uppercase">Gambar / Poster Program</label>
                                     <div>
-                                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Muat Naik Fail Imej (JPG/PNG)</label>
-                                        <input type="file" id="act-image-file" accept="image/*" onchange="handleImageUpload(this, 'act-image-url', 'act-image-preview')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-royal-900 file:text-white hover:file:bg-royal-800">
+                                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Muat Naik Fail Imej (Dimampatkan automatik untuk Firestore)</label>
+                                        <input type="file" id="act-image-file" accept="image/*" onchange="handleImageUpload(this, 'act-image-url', 'act-image-preview', 'activity')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-royal-900 file:text-white hover:file:bg-royal-800">
                                     </div>
                                     <div>
                                         <label class="block text-[11px] font-semibold text-slate-500 mb-1">ATAU Masukkan URL Gambar</label>
@@ -580,7 +597,7 @@
                                     </div>
                                 </div>
 
-                                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-navy-900 to-royal-900 hover:from-gold-500 hover:to-gold-600 hover:text-navy-950 text-white font-bold text-sm shadow-md transition-all">
+                                <button type="submit" id="act-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-navy-900 to-royal-900 hover:from-gold-500 hover:to-gold-600 hover:text-navy-950 text-white font-bold text-sm shadow-md transition-all disabled:opacity-60">
                                     <i class="fa-solid fa-floppy-disk mr-1.5"></i> <span id="act-submit-label">Simpan Aktiviti</span>
                                 </button>
                             </form>
@@ -604,7 +621,7 @@
                         <h2 class="text-xl font-extrabold text-navy-900 mb-5 flex items-center gap-2">
                             <i class="fa-solid fa-file-pen text-gold-600"></i> Kemas Kini Slogan & Maklumat Tentang Kami
                         </h2>
-                        <form onsubmit="handleAboutSubmit(event)" class="space-y-4">
+                        <form id="admin-about-form" onsubmit="handleAboutSubmit(event)" class="space-y-4">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Slogan Rasmi Organisasi</label>
                                 <input type="text" id="admin-about-slogan" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-royal-700 outline-none">
@@ -623,7 +640,7 @@
                                     <textarea id="admin-about-mission" rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-royal-700 outline-none"></textarea>
                                 </div>
                             </div>
-                            <button type="submit" class="px-6 py-3 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition">
+                            <button type="submit" id="admin-about-submit-btn" class="px-6 py-3 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition disabled:opacity-60">
                                 <i class="fa-solid fa-check mr-1.5"></i> Simpan Maklumat Tentang Kami
                             </button>
                         </form>
@@ -658,14 +675,14 @@
 
                                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                                         <label class="block text-xs font-bold text-navy-900 uppercase">Gambar Profil Ahli</label>
-                                        <input type="file" id="team-image-file" accept="image/*" onchange="handleImageUpload(this, 'team-image-url', 'team-image-preview')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-royal-900 file:text-white">
+                                        <input type="file" id="team-image-file" accept="image/*" onchange="handleImageUpload(this, 'team-image-url', 'team-image-preview', 'team')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-royal-900 file:text-white">
                                         <input type="text" id="team-image-url" oninput="updateImagePreview(this.value, 'team-image-preview')" placeholder="ATAU masukkan URL gambar..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
                                         <div id="team-image-preview-wrap" class="hidden">
                                             <img id="team-image-preview" src="" alt="Pratonton Ahli" class="w-20 h-20 object-cover rounded-full border-2 border-gold-500 mx-auto">
                                         </div>
                                     </div>
 
-                                    <button type="submit" class="w-full py-3 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition">
+                                    <button type="submit" id="team-submit-btn" class="w-full py-3 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition disabled:opacity-60">
                                         <i class="fa-solid fa-user-plus mr-1.5"></i> <span id="team-submit-label">Simpan Ahli Pasukan</span>
                                     </button>
                                 </form>
@@ -689,7 +706,7 @@
                             <h2 class="text-xl font-extrabold text-navy-900 mb-2 flex items-center gap-2">
                                 <i class="fa-solid fa-image text-gold-600"></i> Tetapan Logo Organisasi
                             </h2>
-                            <p class="text-xs text-slate-500 mb-5">Muat naik fail <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">LOGO JPKK_2.png</code> terus dari komputer anda. Logo akan disimpan dalam pelayar dan dikemas kini serta-merta di Navbar, Hero, Tentang Kami, Modal Log Masuk, dan Footer.</p>
+                            <p class="text-xs text-slate-500 mb-5">Muat naik logo rasmi untuk disimpan ke Cloud Firestore. Logo akan dikemas kini serta-merta untuk semua pelawat di Navbar, Hero, Tentang Kami, Modal Log Masuk, dan Footer.</p>
 
                             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col items-center justify-center mb-5">
                                 <img id="admin-logo-preview" src="LOGO JPKK_2.png" alt="Pratonton Logo JPKK" class="jpkk-logo-img h-24 w-auto object-contain mb-3" onerror="handleLogoFallback(this)">
@@ -711,7 +728,7 @@
                             </h2>
                             <p class="text-xs text-slate-500 mb-5">Kemas kini URL saluran rasmi JPKK yang dipaparkan di bahagian Footer.</p>
 
-                            <form onsubmit="handleSocialSubmit(event)" class="space-y-3">
+                            <form id="admin-social-form" onsubmit="handleSocialSubmit(event)" class="space-y-3">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Channel</label>
                                     <input type="url" id="soc-whatsapp" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
@@ -736,46 +753,51 @@
                                     <label class="block text-xs font-bold text-slate-700 mb-1">YouTube</label>
                                     <input type="url" id="soc-youtube" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-royal-700 outline-none">
                                 </div>
-                                <button type="submit" class="w-full py-2.5 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition mt-2">
+                                <button type="submit" id="admin-social-submit-btn" class="w-full py-2.5 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition mt-2 disabled:opacity-60">
                                     <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Pautan Media Sosial
                                 </button>
                             </form>
                         </div>
                     </div>
 
-                    <!-- Pengurusan Akaun Admin & Set Semula Data -->
+                    <!-- Pengurusan Akaun Admin Firebase Auth & Set Semula Data -->
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
                             <div>
                                 <h2 class="text-xl font-extrabold text-navy-900 mb-1 flex items-center gap-2">
-                                    <i class="fa-solid fa-user-lock text-gold-600"></i> Pengurusan Akaun Admin
+                                    <i class="fa-solid fa-user-lock text-gold-600"></i> Akaun Admin (Firebase Auth)
                                 </h2>
-                                <p class="text-xs text-slate-500">Akaun lalai sistem: <strong class="text-navy-900">S78810@ocean.umt.edu.my</strong></p>
+                                <p class="text-xs text-slate-500">Pengesahan admin diurus secara selamat melalui Firebase Authentication.</p>
                             </div>
 
-                            <div>
-                                <h3 class="text-xs font-bold uppercase text-slate-500 mb-2">Senarai Admin Berdaftar</h3>
-                                <div id="admin-accounts-list" class="space-y-2"></div>
+                            <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-royal-50 border border-royal-100 text-xs">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <i class="fa-solid fa-user-shield text-royal-900 text-sm"></i>
+                                    <div class="min-w-0">
+                                        <span class="block text-[10px] font-bold uppercase text-royal-700">Log Masuk Semasa</span>
+                                        <span id="admin-current-email" class="font-bold text-navy-900 truncate block">-</span>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Aktif</span>
                             </div>
 
                             <form onsubmit="handleChangePassword(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                                 <h3 class="text-xs font-bold uppercase text-navy-900">Tukar Kata Laluan Akaun Semasa</h3>
                                 <input type="password" id="new-admin-password" required minlength="6" placeholder="Kata laluan baharu (min 6 aksara)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-royal-700">
-                                <button type="submit" class="px-4 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-white text-xs font-bold transition">
+                                <button type="submit" id="btn-change-password" class="px-4 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-white text-xs font-bold transition disabled:opacity-60">
                                     Kemas Kini Kata Laluan
                                 </button>
+                                <p class="text-[11px] text-slate-500">Nota: Jika sesi sudah lama, anda mungkin perlu log keluar dan log masuk semula sebelum menukar kata laluan.</p>
                             </form>
 
-                            <form onsubmit="handleAddAdmin(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                                <h3 class="text-xs font-bold uppercase text-navy-900">Tambah Akaun Admin Tambahan</h3>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                    <input type="email" id="add-admin-email" required placeholder="emel@ocean.umt.edu.my" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-royal-700">
-                                    <input type="password" id="add-admin-pass" required minlength="6" placeholder="Kata laluan" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-royal-700">
-                                </div>
-                                <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs font-bold transition">
-                                    <i class="fa-solid fa-plus mr-1"></i> Tambah Admin
-                                </button>
-                            </form>
+                            <div class="p-4 rounded-2xl bg-ocean-500/10 border border-ocean-500/30 space-y-2">
+                                <h3 class="text-xs font-bold uppercase text-navy-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-info text-ocean-600"></i> Tambah / Padam Admin Lain
+                                </h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Untuk keselamatan maksimum, pendaftaran admin baharu ditutup pada laman web awam. Tambah atau padam akaun admin terus di <strong>Firebase Console &rarr; Authentication &rarr; Users</strong>.
+                                </p>
+                            </div>
                         </div>
 
                         <div class="bg-rose-50/70 rounded-3xl p-6 sm:p-8 border border-rose-200 flex flex-col justify-between">
@@ -783,13 +805,13 @@
                                 <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-4">
                                     <i class="fa-solid fa-rotate-left"></i>
                                 </div>
-                                <h2 class="text-xl font-extrabold text-rose-900 mb-2">Set Semula Data Asal</h2>
+                                <h2 class="text-xl font-extrabold text-rose-900 mb-2">Set Semula Data Asal Firestore</h2>
                                 <p class="text-sm text-rose-800/80 leading-relaxed">
-                                    Tindakan ini akan memadam semua perubahan tempatan dan mengembalikan takwim aktiviti, maklumat Tentang Kami, ahli pasukan, logo lalai, pautan media sosial, serta akaun admin lalai (<code class="font-bold">S78810@ocean.umt.edu.my</code>) kepada tetapan asal Sesi 2026/2027.
+                                    Tindakan ini akan memadam semua aktiviti semasa dalam Cloud Firestore dan mengembalikan takwim aktiviti (10 program sampel), maklumat Tentang Kami, 6 ahli pasukan, logo lalai, dan pautan media sosial kepada tetapan asal Sesi 2026/2027. Akaun admin Firebase Auth tidak akan dipadam.
                                 </p>
                             </div>
                             <button onclick="openResetConfirmModal()" class="mt-6 w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow transition">
-                                <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Set Semula Semua Data Asal
+                                <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Set Semula Semua Data Firestore
                             </button>
                         </div>
                     </div>
@@ -888,7 +910,7 @@
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODAL LOG MASUK ADMIN                                                 -->
+    <!-- MODAL LOG MASUK ADMIN (FIREBASE AUTHENTICATION)                       -->
     <!-- ===================================================================== -->
     <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl fade-in relative">
@@ -901,7 +923,11 @@
                     <img src="LOGO JPKK_2.png" alt="Logo JPKK" class="jpkk-logo-img h-14 w-auto object-contain" onerror="handleLogoFallback(this)">
                 </div>
                 <h2 class="text-2xl font-extrabold text-navy-900">Log Masuk Admin JPKK</h2>
-                <p class="text-xs text-slate-500 mt-1">Masukkan emel dan kata laluan pentadbir untuk mengurus takwim.</p>
+                <p class="text-xs text-slate-500 mt-1">Disahkan melalui Firebase Authentication.</p>
+            </div>
+
+            <div id="login-config-warning" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-medium leading-relaxed">
+                <strong>Firebase belum dikonfigurasi.</strong> Sila tampal <code>firebaseConfig</code> anda dalam bahagian skrip <code>index.html</code> terlebih dahulu.
             </div>
 
             <form onsubmit="handleAdminLogin(event)" class="space-y-4">
@@ -926,10 +952,10 @@
 
                 <div id="login-error-msg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
                     <i class="fa-solid fa-circle-exclamation"></i>
-                    <span>Emel atau kata laluan tidak sah. Sila cuba lagi.</span>
+                    <span id="login-error-text">Emel atau kata laluan tidak sah. Sila cuba lagi.</span>
                 </div>
 
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-navy-900 to-royal-900 hover:from-gold-500 hover:to-gold-600 hover:text-navy-950 text-white font-bold text-sm shadow-md transition-all">
+                <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-navy-900 to-royal-900 hover:from-gold-500 hover:to-gold-600 hover:text-navy-950 text-white font-bold text-sm shadow-md transition-all disabled:opacity-60">
                     <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Log Masuk ke Panel Admin
                 </button>
             </form>
@@ -971,26 +997,62 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
     <!-- ===================================================================== -->
-    <!-- SKRIP JAVASCRIPT UTAMA                                                -->
+    <!-- SKRIP UTAMA: FIREBASE v13.5.1 (AUTH + CLOUD FIRESTORE)                -->
     <!-- ===================================================================== -->
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+            updatePassword
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            deleteDoc,
+            getDocs,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        /* ===================================================================
+           0. KONFIGURASI FIREBASE (TAMPAL CONFIG PROJEK ANDA DI SINI)
+           =================================================================== */
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2wpaExC282EbIgrFkHhdTzgAkAmhWs8A",
+  authDomain: "jpkk-takwim-2627.firebaseapp.com",
+  projectId: "jpkk-takwim-2627",
+  storageBucket: "jpkk-takwim-2627.firebasestorage.app",
+  messagingSenderId: "507936518435",
+  appId: "1:507936518435:web:2f644ec08c759d936a5c96"
+};
+
+        const isFirebaseConfigured = Boolean(
+            firebaseConfig.apiKey &&
+            !firebaseConfig.apiKey.includes("YOUR_API_KEY") &&
+            firebaseConfig.projectId &&
+            !firebaseConfig.projectId.includes("YOUR_PROJECT_ID")
+        );
+
+        let app = null;
+        let auth = null;
+        let db = null;
+
+        if (isFirebaseConfigured) {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+        }
+
         /* ===================================================================
            1. KONSTANTA, RANTAIAN FALLBACK LOGO SVG & DATA SAMPEL (2026/2027)
            =================================================================== */
-        const STORAGE_KEYS = {
-            ACTIVITIES: 'jpkk_2627_activities_v3',
-            ABOUT: 'jpkk_2627_about_v3',
-            TEAM: 'jpkk_2627_team_v3',
-            LOGO: 'jpkk_2627_logo_v3',
-            SOCIALS: 'jpkk_2627_socials_v3',
-            ADMINS: 'jpkk_2627_admins_v3',
-            SESSION: 'jpkk_2627_admin_session_v3'
-        };
-
         const DEFAULT_LOGO_PRIMARY = 'LOGO JPKK_2.png';
         const DEFAULT_LOGO_SECONDARY = 'LOGO JPKK.png';
 
-        // SVG Emblem Rasmi JPKK (Ungu Diraja, Biru Laut & Emas) sebagai fallback terakhir
         const FALLBACK_LOGO_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
             `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 72" fill="none">
                 <polygon points="36,4 64,20 64,52 36,68 8,52 8,20" fill="#f1f5f9" stroke="#d97706" stroke-width="2.5"/>
@@ -1007,10 +1069,6 @@
         const MALAY_MONTHS = [
             'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
             'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
-        ];
-
-        const DEFAULT_ADMINS = [
-            { email: 'S78810@ocean.umt.edu.my', password: 'Mediacakna01', isDefault: true }
         ];
 
         const DEFAULT_SOCIALS = {
@@ -1203,15 +1261,18 @@
         ];
 
         /* ===================================================================
-           2. PENGURUSAN STATE & LOCALSTORAGE
+           2. STATE APLIKASI & SINKRONISASI CLOUD FIRESTORE
            =================================================================== */
-        let activities = [];
-        let aboutData = {};
-        let teamMembers = [];
-        let socialLinks = {};
-        let adminAccounts = [];
+        let activities = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+        let aboutData = JSON.parse(JSON.stringify(DEFAULT_ABOUT));
+        let teamMembers = JSON.parse(JSON.stringify(DEFAULT_TEAM));
+        let socialLinks = JSON.parse(JSON.stringify(DEFAULT_SOCIALS));
         let customLogoDataUrl = null;
         let loggedInAdminEmail = null;
+
+        let cloudInitialized = false;
+        let aboutExistsInCloud = false;
+        let activitiesSnapshotEmpty = true;
 
         let currentView = 'takwim';
         let calendarYear = 2026;
@@ -1223,41 +1284,131 @@
         let carouselAutoplay = true;
         let carouselInterval = null;
 
-        function loadData() {
-            try {
-                activities = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVITIES)) || JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
-                aboutData = JSON.parse(localStorage.getItem(STORAGE_KEYS.ABOUT)) || JSON.parse(JSON.stringify(DEFAULT_ABOUT));
-                teamMembers = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEAM)) || JSON.parse(JSON.stringify(DEFAULT_TEAM));
-                socialLinks = JSON.parse(localStorage.getItem(STORAGE_KEYS.SOCIALS)) || JSON.parse(JSON.stringify(DEFAULT_SOCIALS));
-                adminAccounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMINS)) || JSON.parse(JSON.stringify(DEFAULT_ADMINS));
-                customLogoDataUrl = localStorage.getItem(STORAGE_KEYS.LOGO) || null;
-                loggedInAdminEmail = sessionStorage.getItem(STORAGE_KEYS.SESSION) || null;
-            } catch (e) {
-                console.error('Ralat memuatkan data:', e);
-                activities = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
-                aboutData = JSON.parse(JSON.stringify(DEFAULT_ABOUT));
-                teamMembers = JSON.parse(JSON.stringify(DEFAULT_TEAM));
-                socialLinks = JSON.parse(JSON.stringify(DEFAULT_SOCIALS));
-                adminAccounts = JSON.parse(JSON.stringify(DEFAULT_ADMINS));
+        function updateSeedBannerVisibility() {
+            const banner = document.getElementById('firestore-seed-banner');
+            if (!banner) return;
+            if (isFirebaseConfigured && !cloudInitialized && activitiesSnapshotEmpty) {
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
             }
         }
 
-        function saveData() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.ACTIVITIES, JSON.stringify(activities));
-                localStorage.setItem(STORAGE_KEYS.ABOUT, JSON.stringify(aboutData));
-                localStorage.setItem(STORAGE_KEYS.TEAM, JSON.stringify(teamMembers));
-                localStorage.setItem(STORAGE_KEYS.SOCIALS, JSON.stringify(socialLinks));
-                localStorage.setItem(STORAGE_KEYS.ADMINS, JSON.stringify(adminAccounts));
-                if (customLogoDataUrl) {
-                    localStorage.setItem(STORAGE_KEYS.LOGO, customLogoDataUrl);
-                } else {
-                    localStorage.removeItem(STORAGE_KEYS.LOGO);
-                }
-            } catch (e) {
-                console.error('Ralat menyimpan data:', e);
-                showToast('Gagal menyimpan ke storan pelayar (saiz fail imej terlalu besar).', 'error');
+        function setCloudStatusBadge(label, style = 'ok') {
+            const badge = document.getElementById('firestore-status-badge');
+            if (!badge) return;
+            if (style === 'ok') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold';
+                badge.innerHTML = `<i class="fa-solid fa-cloud"></i> ${escapeHtml(label)}`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 text-xs font-bold';
+                badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtml(label)}`;
             }
+        }
+
+        function handleFirestoreError(err, actionLabel = 'operasi Firestore') {
+            console.error(`Ralat ${actionLabel}:`, err);
+            if (err && err.code === 'permission-denied') {
+                showToast('Akses Firestore disekat. Semak Firestore Rules dan pastikan anda telah log masuk.', 'error');
+                setCloudStatusBadge('Ralat Akses', 'error');
+            } else {
+                showToast(`Gagal melaksanakan ${actionLabel}: ${err?.message || 'Ralat rangkaian.'}`, 'error');
+            }
+        }
+
+        function startFirestoreListeners() {
+            if (!isFirebaseConfigured || !db) return;
+
+            // 1. Listener koleksi `activities`
+            onSnapshot(collection(db, 'activities'), (snapshot) => {
+                activitiesSnapshotEmpty = snapshot.empty;
+                if (!snapshot.empty) {
+                    activities = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
+                } else if (cloudInitialized) {
+                    activities = [];
+                } else {
+                    activities = JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES));
+                }
+
+                renderPublicTakwim();
+                if (currentView === 'selesai') renderCompletedView();
+                if (currentView === 'admin') renderAdminActivitiesList();
+                updateSeedBannerVisibility();
+                setCloudStatusBadge('Firestore Bersambung', 'ok');
+            }, (err) => handleFirestoreError(err, 'membaca aktiviti'));
+
+            // 2. Listener dokumen `siteContent/about`
+            onSnapshot(doc(db, 'siteContent', 'about'), (docSnap) => {
+                aboutExistsInCloud = docSnap.exists();
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    aboutData = {
+                        slogan: data.slogan ?? DEFAULT_ABOUT.slogan,
+                        intro: data.intro ?? DEFAULT_ABOUT.intro,
+                        vision: data.vision ?? DEFAULT_ABOUT.vision,
+                        mission: data.mission ?? DEFAULT_ABOUT.mission
+                    };
+                    if (Array.isArray(data.team)) {
+                        teamMembers = data.team;
+                    }
+                }
+                applyGlobalBranding();
+                if (currentView === 'tentang') renderAboutView();
+                if (currentView === 'admin') {
+                    const aboutForm = document.getElementById('admin-about-form');
+                    if (aboutForm && !aboutForm.contains(document.activeElement)) {
+                        populateAboutFormFields();
+                    }
+                    renderAdminTeamList();
+                }
+            }, (err) => handleFirestoreError(err, 'membaca Tentang Kami'));
+
+            // 3. Listener dokumen `siteContent/settings`
+            onSnapshot(doc(db, 'siteContent', 'settings'), (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    cloudInitialized = Boolean(data.initialized);
+                    customLogoDataUrl = data.logoDataUrl || null;
+                    if (data.socials && typeof data.socials === 'object') {
+                        socialLinks = { ...DEFAULT_SOCIALS, ...data.socials };
+                    }
+                    if (activitiesSnapshotEmpty && cloudInitialized) {
+                        activities = [];
+                        renderPublicTakwim();
+                        if (currentView === 'selesai') renderCompletedView();
+                        if (currentView === 'admin') renderAdminActivitiesList();
+                    }
+                }
+                applyGlobalBranding();
+                if (currentView === 'admin') {
+                    updateLogoStatusText();
+                    const socForm = document.getElementById('admin-social-form');
+                    if (socForm && !socForm.contains(document.activeElement)) {
+                        populateSocialFormFields();
+                    }
+                }
+                updateSeedBannerVisibility();
+            }, (err) => handleFirestoreError(err, 'membaca tetapan'));
+        }
+
+        function startAuthListener() {
+            if (!isFirebaseConfigured || !auth) return;
+
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    loggedInAdminEmail = user.email;
+                    updateAuthButtonsUI();
+                    if (currentView === 'admin') {
+                        renderAdminView();
+                    }
+                } else {
+                    loggedInAdminEmail = null;
+                    updateAuthButtonsUI();
+                    if (currentView === 'admin') {
+                        switchView('takwim');
+                    }
+                }
+            });
         }
 
         /* ===================================================================
@@ -1272,6 +1423,13 @@
                 imgEl.dataset.fallbackStep = '2';
                 imgEl.src = FALLBACK_LOGO_SVG;
             }
+        }
+
+        function safeHttpUrl(url) {
+            if (!url || typeof url !== 'string') return '#';
+            const trimmed = url.trim();
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            return '#';
         }
 
         function applyGlobalBranding() {
@@ -1296,12 +1454,12 @@
             };
             Object.entries(map).forEach(([key, elId]) => {
                 const el = document.getElementById(elId);
-                if (el && socialLinks[key]) el.href = socialLinks[key];
+                if (el && socialLinks[key]) el.href = safeHttpUrl(socialLinks[key]);
             });
         }
 
         /* ===================================================================
-           4. FUNGSI UTILITI & FORMAT TARIKH
+           4. FUNGSI UTILITI, ESCAPING & PEMAMPATAN IMEJ
            =================================================================== */
         function formatMalayDate(dateStr) {
             if (!dateStr) return '-';
@@ -1320,23 +1478,70 @@
         }
 
         function escapeHtml(text) {
-            if (!text) return '';
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
+            if (text === null || text === undefined) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function getFallbackImage(text = 'Program JPKK') {
-            return `https://placehold.co/800x500/0f172a/fbbf24?text=${encodeURIComponent(text)}`;
+            return `https://placehold.co/800x500/0f172a/fbbf24?text=${encodeURIComponent(text).replace(/'/g, '%27')}`;
         }
 
         function getFallbackAvatar(name = 'JP') {
-            const initials = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase() || 'JP';
+            const initials = String(name).split(' ').filter(Boolean).map(w => w[0]).join('').substring(0, 2).toUpperCase() || 'JP';
             return createInitialAvatarSvg(initials, '#4c1d95');
         }
 
+        function approxBytes(str) {
+            return new Blob([str || '']).size;
+        }
+
+        function compressImageFile(file, { maxWidth = 960, maxHeight = 720, quality = 0.72, keepTransparency = false } = {}) {
+            return new Promise((resolve, reject) => {
+                if (file.type === 'image/svg+xml') {
+                    const reader = new FileReader();
+                    reader.onload = e => resolve(e.target.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        let { width, height } = img;
+                        const scale = Math.min(1, maxWidth / width, maxHeight / height);
+                        width = Math.max(1, Math.round(width * scale));
+                        height = Math.max(1, Math.round(height * scale));
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const mime = keepTransparency ? 'image/webp' : 'image/jpeg';
+                        let dataUrl = canvas.toDataURL(mime, quality);
+                        if (keepTransparency && !dataUrl.startsWith('data:image/webp')) {
+                            dataUrl = canvas.toDataURL('image/png');
+                        }
+                        resolve(dataUrl);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
         /* ===================================================================
-           5. SISTEM LOG MASUK ADMIN & NAVIGASI PAPARAN
+           5. SISTEM LOG MASUK ADMIN (FIREBASE AUTH) & NAVIGASI PAPARAN
            =================================================================== */
         function updateAuthButtonsUI() {
             const isLoggedIn = Boolean(loggedInAdminEmail);
@@ -1382,6 +1587,15 @@
             document.getElementById('login-error-msg').classList.add('hidden');
             document.getElementById('login-email').value = '';
             document.getElementById('login-password').value = '';
+            const cfgWarn = document.getElementById('login-config-warning');
+            const submitBtn = document.getElementById('login-submit-btn');
+            if (!isFirebaseConfigured) {
+                cfgWarn.classList.remove('hidden');
+                submitBtn.disabled = true;
+            } else {
+                cfgWarn.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
             const modal = document.getElementById('login-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1406,29 +1620,64 @@
             }
         }
 
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
-            const passInput = document.getElementById('login-password').value;
-
-            const matched = adminAccounts.find(acc => acc.email.toLowerCase() === emailInput && acc.password === passInput);
-
-            if (matched) {
-                loggedInAdminEmail = matched.email;
-                sessionStorage.setItem(STORAGE_KEYS.SESSION, loggedInAdminEmail);
-                closeLoginModal();
-                showToast(`Selamat datang, ${loggedInAdminEmail}!`, 'success');
-                switchView('admin');
-            } else {
-                document.getElementById('login-error-msg').classList.remove('hidden');
+        function mapAuthError(code) {
+            switch (code) {
+                case 'auth/invalid-credential':
+                case 'auth/wrong-password':
+                case 'auth/user-not-found':
+                    return 'Emel atau kata laluan tidak sah.';
+                case 'auth/invalid-email':
+                    return 'Format emel tidak sah.';
+                case 'auth/too-many-requests':
+                    return 'Terlalu banyak cubaan gagal. Sila tunggu sebentar dan cuba lagi.';
+                case 'auth/network-request-failed':
+                    return 'Masalah sambungan internet. Sila semak rangkaian anda.';
+                default:
+                    return 'Log masuk gagal. Pastikan akaun telah ditambah di Firebase Console.';
             }
         }
 
-        function handleAdminLogout() {
-            loggedInAdminEmail = null;
-            sessionStorage.removeItem(STORAGE_KEYS.SESSION);
-            showToast('Anda telah log keluar dari Panel Admin.', 'info');
-            switchView('takwim');
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            if (!isFirebaseConfigured || !auth) return;
+
+            const emailInput = document.getElementById('login-email').value.trim();
+            const passInput = document.getElementById('login-password').value;
+            const errBox = document.getElementById('login-error-msg');
+            const errText = document.getElementById('login-error-text');
+            const btn = document.getElementById('login-submit-btn');
+
+            errBox.classList.add('hidden');
+            btn.disabled = true;
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Mengesahkan...`;
+
+            try {
+                const credential = await signInWithEmailAndPassword(auth, emailInput, passInput);
+                loggedInAdminEmail = credential.user.email;
+                closeLoginModal();
+                showToast(`Selamat datang, ${loggedInAdminEmail}!`, 'success');
+                switchView('admin');
+            } catch (err) {
+                console.error('Auth error:', err);
+                errText.textContent = mapAuthError(err?.code);
+                errBox.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+
+        async function handleAdminLogout() {
+            if (!auth) return;
+            try {
+                await signOut(auth);
+                loggedInAdminEmail = null;
+                showToast('Anda telah log keluar dari Panel Admin.', 'info');
+                switchView('takwim');
+            } catch (err) {
+                showToast('Gagal log keluar. Sila cuba lagi.', 'error');
+            }
         }
 
         function switchView(viewName) {
@@ -1572,7 +1821,7 @@
                                         <span class="text-[10px] uppercase text-slate-300">Saat</span>
                                     </div>
                                 </div>
-                                <button onclick="openActivityModal('${nearest.id}')" class="px-6 py-3 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+                                <button onclick="openActivityModal('${escapeHtml(nearest.id)}')" class="px-6 py-3 rounded-xl bg-royal-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
                                     Lihat Butiran <i class="fa-solid fa-arrow-right"></i>
                                 </button>
                             </div>
@@ -1706,10 +1955,10 @@
             }
 
             list.innerHTML = filtered.map(act => `
-                <div onclick="openActivityModal('${act.id}')" class="p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 cursor-pointer transition">
+                <div onclick="openActivityModal('${escapeHtml(act.id)}')" class="p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 cursor-pointer transition">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                         <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${act.status === 'Akan Datang' ? 'bg-gold-500 text-navy-950' : 'bg-emerald-500 text-white'}">
-                            ${act.status}
+                            ${escapeHtml(act.status)}
                         </span>
                         <span class="text-xs text-slate-300">${formatMalayDate(act.date)}</span>
                     </div>
@@ -1730,13 +1979,13 @@
                 return `
                     <div class="relative pl-6 sm:pl-8">
                         <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full border-4 border-white shadow ${isUpcoming ? 'bg-gold-500' : 'bg-emerald-500'}"></span>
-                        <div onclick="openActivityModal('${act.id}')" class="bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-royal-600 rounded-2xl p-4 sm:p-5 transition cursor-pointer shadow-sm">
+                        <div onclick="openActivityModal('${escapeHtml(act.id)}')" class="bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-royal-600 rounded-2xl p-4 sm:p-5 transition cursor-pointer shadow-sm">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                                 <span class="text-xs font-extrabold text-royal-900 bg-royal-50 px-3 py-1 rounded-lg">
                                     <i class="fa-solid fa-calendar-day mr-1 text-gold-600"></i>${formatMalayDate(act.date)}
                                 </span>
                                 <span class="text-xs font-bold px-3 py-1 rounded-full ${isUpcoming ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
-                                    ${act.status}
+                                    ${escapeHtml(act.status)}
                                 </span>
                             </div>
                             <h4 class="text-base sm:text-lg font-extrabold text-navy-900">${escapeHtml(act.title)}</h4>
@@ -1757,21 +2006,21 @@
             const months = [...new Set(sorted.map(a => getMonthYearKey(a.date)))];
 
             select.innerHTML = `<option value="ALL">Semua Bulan</option>` +
-                months.map(m => `<option value="${m}">${m}</option>`).join('');
+                months.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
             if (months.includes(currentVal)) select.value = currentVal;
         }
 
         function createActivityCardHTML(act) {
             const isUpcoming = act.status === 'Akan Datang';
             return `
-                <article onclick="openActivityModal('${act.id}')" class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 overflow-hidden transition-all duration-300 cursor-pointer flex flex-col group">
+                <article onclick="openActivityModal('${escapeHtml(act.id)}')" class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 overflow-hidden transition-all duration-300 cursor-pointer flex flex-col group">
                     <div class="relative h-48 bg-navy-900 overflow-hidden">
                         <img src="${escapeHtml(act.image)}" alt="${escapeHtml(act.title)}"
                              onerror="this.src='${getFallbackImage(act.title)}'"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute top-3 right-3">
                             <span class="px-3 py-1 rounded-full text-xs font-extrabold shadow ${isUpcoming ? 'bg-gold-500 text-navy-950' : 'bg-emerald-500 text-white'}">
-                                ${act.status}
+                                ${escapeHtml(act.status)}
                             </span>
                         </div>
                         <div class="absolute bottom-3 left-3">
@@ -1802,7 +2051,7 @@
                 container.innerHTML = `
                     <div class="bg-white rounded-3xl p-10 text-center border border-slate-200">
                         <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
-                        <p class="text-slate-600 font-semibold">${emptyMsg}</p>
+                        <p class="text-slate-600 font-semibold">${escapeHtml(emptyMsg)}</p>
                     </div>`;
                 return;
             }
@@ -1817,7 +2066,7 @@
             container.innerHTML = Object.entries(grouped).map(([monthYear, items]) => `
                 <div>
                     <div class="flex items-center gap-3 mb-5">
-                        <h3 class="text-xl font-extrabold text-royal-900 bg-royal-50 px-4 py-1.5 rounded-xl border border-royal-100">${monthYear}</h3>
+                        <h3 class="text-xl font-extrabold text-royal-900 bg-royal-50 px-4 py-1.5 rounded-xl border border-royal-100">${escapeHtml(monthYear)}</h3>
                         <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">${items.length} Program</span>
                         <div class="flex-grow h-px bg-slate-200"></div>
                     </div>
@@ -1962,7 +2211,7 @@
                          onerror="this.src='${getFallbackImage(act.title)}'"
                          class="w-full h-full object-cover">
                     <div class="absolute bottom-4 left-6 flex flex-wrap gap-2">
-                        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold shadow ${isUpcoming ? 'bg-gold-500 text-navy-950' : 'bg-emerald-500 text-white'}">${act.status}</span>
+                        <span class="px-3.5 py-1 rounded-full text-xs font-extrabold shadow ${isUpcoming ? 'bg-gold-500 text-navy-950' : 'bg-emerald-500 text-white'}">${escapeHtml(act.status)}</span>
                         <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-navy-950/80 text-white">${escapeHtml(act.biro)}</span>
                     </div>
                 </div>
@@ -1997,7 +2246,7 @@
         }
 
         /* ===================================================================
-           9. DASHBOARD ADMIN (3 TAB PENGURUSAN)
+           9. DASHBOARD ADMIN (3 TAB PENGURUSAN - CLOUD FIRESTORE)
            =================================================================== */
         function switchAdminTab(tab) {
             ['activities', 'about', 'settings'].forEach(t => {
@@ -2008,36 +2257,59 @@
             document.getElementById(`admin-tab-${tab}`).className = 'px-5 py-3 rounded-xl text-sm font-bold bg-royal-900 text-white shadow transition flex items-center gap-2';
         }
 
-        function renderAdminView() {
-            document.getElementById('admin-logged-email').textContent = `Log masuk sebagai: ${loggedInAdminEmail}`;
-            renderAdminActivitiesList();
+        function populateAboutFormFields() {
             document.getElementById('admin-about-slogan').value = aboutData.slogan || '';
             document.getElementById('admin-about-intro').value = aboutData.intro || '';
             document.getElementById('admin-about-vision').value = aboutData.vision || '';
             document.getElementById('admin-about-mission').value = aboutData.mission || '';
-            renderAdminTeamList();
+        }
 
-            document.getElementById('admin-logo-status').textContent = customLogoDataUrl
-                ? 'Logo tersuai telah dimuat naik (disimpan dalam pelayar)'
-                : 'Menggunakan fail lalai: LOGO JPKK_2.png';
+        function populateSocialFormFields() {
             document.getElementById('soc-whatsapp').value = socialLinks.whatsapp || '';
             document.getElementById('soc-telegram').value = socialLinks.telegram || '';
             document.getElementById('soc-instagram').value = socialLinks.instagram || '';
             document.getElementById('soc-facebook').value = socialLinks.facebook || '';
             document.getElementById('soc-tiktok').value = socialLinks.tiktok || '';
             document.getElementById('soc-youtube').value = socialLinks.youtube || '';
-            renderAdminAccountsList();
         }
 
-        function handleImageUpload(input, targetUrlInputId, previewImgId) {
+        function updateLogoStatusText() {
+            document.getElementById('admin-logo-status').textContent = customLogoDataUrl
+                ? 'Logo tersuai disimpan dalam Cloud Firestore'
+                : 'Menggunakan fail lalai: LOGO JPKK_2.png';
+        }
+
+        function renderAdminView() {
+            document.getElementById('admin-logged-email').textContent = `Log masuk sebagai: ${loggedInAdminEmail || '-'}`;
+            document.getElementById('admin-current-email').textContent = loggedInAdminEmail || '-';
+            renderAdminActivitiesList();
+            populateAboutFormFields();
+            renderAdminTeamList();
+            updateLogoStatusText();
+            populateSocialFormFields();
+            updateSeedBannerVisibility();
+        }
+
+        async function handleImageUpload(input, targetUrlInputId, previewImgId, mode = 'activity') {
             const file = input.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = e => {
-                document.getElementById(targetUrlInputId).value = e.target.result;
-                updateImagePreview(e.target.result, previewImgId);
-            };
-            reader.readAsDataURL(file);
+            try {
+                const options = mode === 'team'
+                    ? { maxWidth: 320, maxHeight: 320, quality: 0.72, keepTransparency: false }
+                    : { maxWidth: 960, maxHeight: 720, quality: 0.72, keepTransparency: false };
+                const dataUrl = await compressImageFile(file, options);
+                const maxAllowed = mode === 'team' ? 140 * 1024 : 700 * 1024;
+                if (approxBytes(dataUrl) > maxAllowed) {
+                    showToast('Imej masih terlalu besar untuk Firestore. Sila gunakan URL imej (cth: ImgBB/Postimages).', 'error');
+                    input.value = '';
+                    return;
+                }
+                document.getElementById(targetUrlInputId).value = dataUrl;
+                updateImagePreview(dataUrl, previewImgId);
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal memproses imej yang dimuat naik.', 'error');
+            }
         }
 
         function updateImagePreview(url, previewImgId) {
@@ -2051,7 +2323,7 @@
             }
         }
 
-        /* --- CRUD AKTIVITI --- */
+        /* --- CRUD AKTIVITI (FIRESTORE) --- */
         function renderAdminActivitiesList() {
             const container = document.getElementById('admin-activities-list');
             document.getElementById('admin-act-count').textContent = activities.length;
@@ -2069,46 +2341,54 @@
                              class="w-16 h-16 rounded-xl object-cover flex-shrink-0 border border-slate-200">
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${act.status === 'Akan Datang' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${act.status}</span>
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${act.status === 'Akan Datang' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${escapeHtml(act.status)}</span>
                                 <span class="text-xs font-semibold text-slate-500">${formatMalayDate(act.date)}</span>
                             </div>
                             <h4 class="font-bold text-navy-900 text-sm truncate">${escapeHtml(act.title)}</h4>
-                            <p class="text-xs text-slate-500 truncate">${escapeHtml(act.biro)} • ${escapeHtml(act.location)}</p>
+                            <p class="text-xs text-slate-500 truncate">${escapeHtml(act.biro)} &bull; ${escapeHtml(act.location)}</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 self-end sm:self-center flex-shrink-0">
-                        <button onclick="editActivity('${act.id}')" class="px-3 py-2 rounded-xl bg-royal-900/10 hover:bg-royal-900 text-royal-900 hover:text-white text-xs font-bold transition"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
-                        <button onclick="confirmDeleteActivity('${act.id}')" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold transition"><i class="fa-solid fa-trash mr-1"></i>Padam</button>
+                        <button onclick="editActivity('${escapeHtml(act.id)}')" class="px-3 py-2 rounded-xl bg-royal-900/10 hover:bg-royal-900 text-royal-900 hover:text-white text-xs font-bold transition"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+                        <button onclick="confirmDeleteActivity('${escapeHtml(act.id)}')" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold transition"><i class="fa-solid fa-trash mr-1"></i>Padam</button>
                     </div>
                 </div>`).join('');
         }
 
-        function handleActivitySubmit(e) {
+        async function handleActivitySubmit(e) {
             e.preventDefault();
-            const id = document.getElementById('act-id').value;
-            const title = document.getElementById('act-title').value.trim();
-            const date = document.getElementById('act-date').value;
-            const time = document.getElementById('act-time').value.trim();
-            const location = document.getElementById('act-location').value.trim();
-            const biro = document.getElementById('act-biro').value.trim();
-            const status = document.getElementById('act-status').value;
-            const description = document.getElementById('act-desc').value.trim();
-            const image = document.getElementById('act-image-url').value.trim() || getFallbackImage(title);
+            if (!db) return;
 
-            if (id) {
-                const idx = activities.findIndex(a => a.id === id);
-                if (idx !== -1) {
-                    activities[idx] = { id, title, date, time, location, biro, status, description, image };
-                    showToast('Aktiviti berjaya dikemas kini!', 'success');
-                }
-            } else {
-                activities.push({ id: 'act-' + Date.now(), title, date, time, location, biro, status, description, image });
-                showToast('Aktiviti baharu berjaya ditambah!', 'success');
+            const idInput = document.getElementById('act-id').value;
+            const id = idInput || ('act-' + Date.now());
+            const title = document.getElementById('act-title').value.trim();
+            const payload = {
+                title,
+                date: document.getElementById('act-date').value,
+                time: document.getElementById('act-time').value.trim(),
+                location: document.getElementById('act-location').value.trim(),
+                biro: document.getElementById('act-biro').value.trim(),
+                status: document.getElementById('act-status').value,
+                description: document.getElementById('act-desc').value.trim(),
+                image: document.getElementById('act-image-url').value.trim() || getFallbackImage(title)
+            };
+
+            if (approxBytes(JSON.stringify(payload)) > 900 * 1024) {
+                showToast('Saiz data aktiviti melebihi had Firestore (1 MiB). Gunakan URL imej lebih kecil.', 'error');
+                return;
             }
-            saveData();
-            resetActivityForm();
-            renderAdminActivitiesList();
-            renderPublicTakwim();
+
+            const btn = document.getElementById('act-submit-btn');
+            btn.disabled = true;
+            try {
+                await setDoc(doc(db, 'activities', id), payload);
+                showToast(idInput ? 'Aktiviti berjaya dikemas kini di Firestore!' : 'Aktiviti baharu berjaya disimpan ke Firestore!', 'success');
+                resetActivityForm();
+            } catch (err) {
+                handleFirestoreError(err, 'menyimpan aktiviti');
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         function editActivity(id) {
@@ -2141,26 +2421,40 @@
 
         function confirmDeleteActivity(id) {
             const act = activities.find(a => a.id === id);
-            if (!act) return;
-            openConfirmModal('Padam Aktiviti?', `Padam program "${act.title}"? Tindakan ini tidak boleh diundur.`, () => {
-                activities = activities.filter(a => a.id !== id);
-                saveData();
-                renderAdminActivitiesList();
-                renderPublicTakwim();
-                showToast('Aktiviti telah dipadam.', 'info');
+            if (!act || !db) return;
+            openConfirmModal('Padam Aktiviti?', `Padam program "${act.title}" dari Cloud Firestore? Tindakan ini tidak boleh diundur.`, async () => {
+                try {
+                    await deleteDoc(doc(db, 'activities', id));
+                    showToast('Aktiviti telah dipadam dari Firestore.', 'info');
+                } catch (err) {
+                    handleFirestoreError(err, 'memadam aktiviti');
+                }
             });
         }
 
-        /* --- KEMAS KINI TENTANG KAMI & PASUKAN --- */
-        function handleAboutSubmit(e) {
+        /* --- KEMAS KINI TENTANG KAMI & PASUKAN (FIRESTORE) --- */
+        async function handleAboutSubmit(e) {
             e.preventDefault();
-            aboutData.slogan = document.getElementById('admin-about-slogan').value.trim();
-            aboutData.intro = document.getElementById('admin-about-intro').value.trim();
-            aboutData.vision = document.getElementById('admin-about-vision').value.trim();
-            aboutData.mission = document.getElementById('admin-about-mission').value.trim();
-            saveData();
-            applyGlobalBranding();
-            showToast('Slogan & maklumat Tentang Kami berjaya dikemas kini!', 'success');
+            if (!db) return;
+            const payload = {
+                slogan: document.getElementById('admin-about-slogan').value.trim(),
+                intro: document.getElementById('admin-about-intro').value.trim(),
+                vision: document.getElementById('admin-about-vision').value.trim(),
+                mission: document.getElementById('admin-about-mission').value.trim()
+            };
+            if (!aboutExistsInCloud) {
+                payload.team = teamMembers;
+            }
+            const btn = document.getElementById('admin-about-submit-btn');
+            btn.disabled = true;
+            try {
+                await setDoc(doc(db, 'siteContent', 'about'), payload, { merge: true });
+                showToast('Slogan & maklumat Tentang Kami berjaya dikemas kini!', 'success');
+            } catch (err) {
+                handleFirestoreError(err, 'menyimpan Tentang Kami');
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         function renderAdminTeamList() {
@@ -2183,34 +2477,57 @@
                         </div>
                     </div>
                     <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/60">
-                        <button onclick="editTeamMember('${m.id}')" class="px-3 py-1.5 rounded-lg bg-royal-900/10 hover:bg-royal-900 text-royal-900 hover:text-white text-xs font-bold transition">Edit</button>
-                        <button onclick="confirmDeleteTeamMember('${m.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold transition">Padam</button>
+                        <button onclick="editTeamMember('${escapeHtml(m.id)}')" class="px-3 py-1.5 rounded-lg bg-royal-900/10 hover:bg-royal-900 text-royal-900 hover:text-white text-xs font-bold transition">Edit</button>
+                        <button onclick="confirmDeleteTeamMember('${escapeHtml(m.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold transition">Padam</button>
                     </div>
                 </div>`).join('');
         }
 
-        function handleTeamSubmit(e) {
+        async function saveTeamToFirestore(updatedTeam, successMsg) {
+            const payload = aboutExistsInCloud
+                ? { team: updatedTeam }
+                : { ...aboutData, team: updatedTeam };
+            if (approxBytes(JSON.stringify(payload)) > 900 * 1024) {
+                showToast('Jumlah saiz profil pasukan melebihi had Firestore (1 MiB). Gunakan URL gambar profil.', 'error');
+                return false;
+            }
+            await setDoc(doc(db, 'siteContent', 'about'), payload, { merge: true });
+            showToast(successMsg, 'success');
+            return true;
+        }
+
+        async function handleTeamSubmit(e) {
             e.preventDefault();
+            if (!db) return;
+
             const id = document.getElementById('team-id').value;
             const name = document.getElementById('team-name').value.trim();
-            const role = document.getElementById('team-role').value.trim();
-            const biro = document.getElementById('team-biro').value.trim();
-            const motto = document.getElementById('team-motto').value.trim();
-            const image = document.getElementById('team-image-url').value.trim() || getFallbackAvatar(name);
+            const member = {
+                id: id || ('tm-' + Date.now()),
+                name,
+                role: document.getElementById('team-role').value.trim(),
+                biro: document.getElementById('team-biro').value.trim(),
+                motto: document.getElementById('team-motto').value.trim(),
+                image: document.getElementById('team-image-url').value.trim() || getFallbackAvatar(name)
+            };
 
-            if (id) {
-                const idx = teamMembers.findIndex(m => m.id === id);
-                if (idx !== -1) {
-                    teamMembers[idx] = { id, name, role, biro, motto, image };
-                    showToast('Maklumat ahli pasukan dikemas kini!', 'success');
-                }
-            } else {
-                teamMembers.push({ id: 'tm-' + Date.now(), name, role, biro, motto, image });
-                showToast('Ahli pasukan baharu berjaya ditambah!', 'success');
+            const updatedTeam = id
+                ? teamMembers.map(m => (m.id === id ? member : m))
+                : [...teamMembers, member];
+
+            const btn = document.getElementById('team-submit-btn');
+            btn.disabled = true;
+            try {
+                const ok = await saveTeamToFirestore(
+                    updatedTeam,
+                    id ? 'Maklumat ahli pasukan dikemas kini!' : 'Ahli pasukan baharu berjaya ditambah!'
+                );
+                if (ok) resetTeamForm();
+            } catch (err) {
+                handleFirestoreError(err, 'menyimpan ahli pasukan');
+            } finally {
+                btn.disabled = false;
             }
-            saveData();
-            resetTeamForm();
-            renderAdminTeamList();
         }
 
         function editTeamMember(id) {
@@ -2239,42 +2556,57 @@
 
         function confirmDeleteTeamMember(id) {
             const m = teamMembers.find(item => item.id === id);
-            if (!m) return;
-            openConfirmModal('Padam Ahli Pasukan?', `Padam "${m.name}" daripada senarai ahli pasukan?`, () => {
-                teamMembers = teamMembers.filter(item => item.id !== id);
-                saveData();
-                renderAdminTeamList();
-                showToast('Ahli pasukan telah dipadam.', 'info');
+            if (!m || !db) return;
+            openConfirmModal('Padam Ahli Pasukan?', `Padam "${m.name}" daripada senarai ahli pasukan?`, async () => {
+                try {
+                    const updatedTeam = teamMembers.filter(item => item.id !== id);
+                    await saveTeamToFirestore(updatedTeam, 'Ahli pasukan telah dipadam.');
+                } catch (err) {
+                    handleFirestoreError(err, 'memadam ahli pasukan');
+                }
             });
         }
 
-        /* --- TAB 3: TETAPAN LOGO, MEDIA SOSIAL & AKAUN ADMIN --- */
-        function handleLogoUpload(input) {
+        /* --- TAB 3: TETAPAN LOGO, MEDIA SOSIAL, KATA LALUAN & SEED --- */
+        async function handleLogoUpload(input) {
             const file = input.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = e => {
-                customLogoDataUrl = e.target.result;
-                saveData();
-                applyGlobalBranding();
+            if (!file || !db) return;
+            try {
+                const dataUrl = await compressImageFile(file, {
+                    maxWidth: 480,
+                    maxHeight: 240,
+                    quality: 0.85,
+                    keepTransparency: true
+                });
+                if (approxBytes(dataUrl) > 300 * 1024) {
+                    showToast('Saiz logo terlalu besar untuk Firestore. Sila kecilkan fail logo.', 'error');
+                    input.value = '';
+                    return;
+                }
+                await setDoc(doc(db, 'siteContent', 'settings'), { logoDataUrl: dataUrl }, { merge: true });
                 document.getElementById('admin-logo-status').textContent = `Logo dimuat naik: ${file.name}`;
                 showToast('Logo organisasi berjaya dikemas kini di seluruh laman web!', 'success');
-            };
-            reader.readAsDataURL(file);
+            } catch (err) {
+                handleFirestoreError(err, 'memuat naik logo');
+            }
         }
 
-        function resetLogoToDefault() {
-            customLogoDataUrl = null;
-            saveData();
-            applyGlobalBranding();
-            document.getElementById('admin-logo-file').value = '';
-            document.getElementById('admin-logo-status').textContent = 'Menggunakan fail lalai: LOGO JPKK_2.png';
-            showToast('Logo diset semula ke fail lalai (LOGO JPKK_2.png).', 'info');
+        async function resetLogoToDefault() {
+            if (!db) return;
+            try {
+                await setDoc(doc(db, 'siteContent', 'settings'), { logoDataUrl: null }, { merge: true });
+                document.getElementById('admin-logo-file').value = '';
+                document.getElementById('admin-logo-status').textContent = 'Menggunakan fail lalai: LOGO JPKK_2.png';
+                showToast('Logo diset semula ke fail lalai (LOGO JPKK_2.png).', 'info');
+            } catch (err) {
+                handleFirestoreError(err, 'menetapkan semula logo');
+            }
         }
 
-        function handleSocialSubmit(e) {
+        async function handleSocialSubmit(e) {
             e.preventDefault();
-            socialLinks = {
+            if (!db) return;
+            const updatedSocials = {
                 whatsapp: document.getElementById('soc-whatsapp').value.trim(),
                 telegram: document.getElementById('soc-telegram').value.trim(),
                 instagram: document.getElementById('soc-instagram').value.trim(),
@@ -2282,70 +2614,77 @@
                 tiktok: document.getElementById('soc-tiktok').value.trim(),
                 youtube: document.getElementById('soc-youtube').value.trim()
             };
-            saveData();
-            applyGlobalBranding();
-            showToast('Pautan media sosial berjaya dikemas kini!', 'success');
+            const btn = document.getElementById('admin-social-submit-btn');
+            btn.disabled = true;
+            try {
+                await setDoc(doc(db, 'siteContent', 'settings'), { socials: updatedSocials }, { merge: true });
+                showToast('Pautan media sosial berjaya dikemas kini!', 'success');
+            } catch (err) {
+                handleFirestoreError(err, 'menyimpan media sosial');
+            } finally {
+                btn.disabled = false;
+            }
         }
 
-        function renderAdminAccountsList() {
-            const container = document.getElementById('admin-accounts-list');
-            container.innerHTML = adminAccounts.map(acc => `
-                <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <i class="fa-solid fa-user-shield text-royal-900"></i>
-                        <span class="font-bold text-navy-900 truncate">${escapeHtml(acc.email)}</span>
-                        ${acc.isDefault ? '<span class="px-2 py-0.5 rounded-full bg-gold-100 text-gold-700 text-[10px] font-bold">Default</span>' : ''}
-                    </div>
-                    ${!acc.isDefault ? `<button onclick="deleteAdminAccount('${escapeHtml(acc.email)}')" class="text-rose-600 hover:underline font-bold ml-2">Padam</button>` : ''}
-                </div>`).join('');
-        }
-
-        function handleChangePassword(e) {
+        async function handleChangePassword(e) {
             e.preventDefault();
+            if (!auth || !auth.currentUser) return;
             const newPass = document.getElementById('new-admin-password').value;
-            const idx = adminAccounts.findIndex(a => a.email.toLowerCase() === loggedInAdminEmail.toLowerCase());
-            if (idx !== -1) {
-                adminAccounts[idx].password = newPass;
-                saveData();
+            const btn = document.getElementById('btn-change-password');
+            btn.disabled = true;
+            try {
+                await updatePassword(auth.currentUser, newPass);
                 document.getElementById('new-admin-password').value = '';
-                showToast('Kata laluan akaun anda berjaya dikemas kini!', 'success');
+                showToast('Kata laluan Firebase Auth anda berjaya dikemas kini!', 'success');
+            } catch (err) {
+                console.error('Update password error:', err);
+                if (err?.code === 'auth/requires-recent-login') {
+                    showToast('Sila log keluar dan log masuk semula terlebih dahulu untuk menukar kata laluan.', 'error');
+                } else if (err?.code === 'auth/weak-password') {
+                    showToast('Kata laluan terlalu lemah (minimum 6 aksara).', 'error');
+                } else {
+                    showToast(`Gagal menukar kata laluan: ${err?.message || 'Ralat tidak diketahui.'}`, 'error');
+                }
+            } finally {
+                btn.disabled = false;
             }
         }
 
-        function handleAddAdmin(e) {
-            e.preventDefault();
-            const email = document.getElementById('add-admin-email').value.trim();
-            const password = document.getElementById('add-admin-pass').value;
-            if (adminAccounts.some(a => a.email.toLowerCase() === email.toLowerCase())) {
-                showToast('Emel admin ini telah wujud.', 'error');
-                return;
-            }
-            adminAccounts.push({ email, password, isDefault: false });
-            saveData();
-            document.getElementById('add-admin-email').value = '';
-            document.getElementById('add-admin-pass').value = '';
-            renderAdminAccountsList();
-            showToast(`Akaun admin baharu (${email}) berjaya ditambah!`, 'success');
-        }
+        async function seedDefaultDataToFirestore() {
+            if (!db) return;
+            try {
+                // Padam semua aktiviti sedia ada sebelum menulis data asal
+                const existing = await getDocs(collection(db, 'activities'));
+                await Promise.all(existing.docs.map(d => deleteDoc(doc(db, 'activities', d.id))));
 
-        function deleteAdminAccount(email) {
-            adminAccounts = adminAccounts.filter(a => a.email !== email);
-            saveData();
-            renderAdminAccountsList();
-            showToast('Akaun admin tambahan telah dipadam.', 'info');
+                await Promise.all(DEFAULT_ACTIVITIES.map(act => {
+                    const { id, ...fields } = act;
+                    return setDoc(doc(db, 'activities', id), fields);
+                }));
+
+                await setDoc(doc(db, 'siteContent', 'about'), {
+                    ...DEFAULT_ABOUT,
+                    team: DEFAULT_TEAM
+                });
+
+                await setDoc(doc(db, 'siteContent', 'settings'), {
+                    initialized: true,
+                    logoDataUrl: null,
+                    socials: DEFAULT_SOCIALS
+                });
+
+                showToast('Data asal Sesi 2026/2027 berjaya dimuat naik ke Cloud Firestore!', 'success');
+            } catch (err) {
+                handleFirestoreError(err, 'memuat naik data asal');
+            }
         }
 
         function openResetConfirmModal() {
             openConfirmModal(
-                'Set Semula Semua Data Asal?',
-                'Semua perubahan aktiviti, Tentang Kami, pasukan, logo, media sosial, dan akaun admin tambahan akan dikembalikan kepada data asal Sesi 2026/2027.',
-                () => {
-                    Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
-                    loadData();
-                    applyGlobalBranding();
-                    renderAdminView();
-                    renderPublicTakwim();
-                    showToast('Semua data berjaya diset semula kepada data asal!', 'success');
+                'Set Semula Semua Data Firestore?',
+                'Semua perubahan aktiviti, Tentang Kami, pasukan, logo tersuai, dan pautan media sosial dalam Cloud Firestore akan dikembalikan kepada data asal Sesi 2026/2027.',
+                async () => {
+                    await seedDefaultDataToFirestore();
                 }
             );
         }
@@ -2371,9 +2710,10 @@
             confirmCallback = null;
         }
 
-        document.getElementById('confirm-modal-btn').addEventListener('click', () => {
-            if (typeof confirmCallback === 'function') confirmCallback();
+        document.getElementById('confirm-modal-btn').addEventListener('click', async () => {
+            const cb = confirmCallback;
             closeConfirmModal();
+            if (typeof cb === 'function') await cb();
         });
 
         function showToast(message, type = 'success') {
@@ -2389,24 +2729,75 @@
                 error: 'fa-circle-exclamation',
                 info: 'fa-circle-info'
             };
-            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-bold fade-in ${colors[type] || colors.info}`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${escapeHtml(message)}</span>`;
+            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-bold fade-in max-w-sm ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base flex-shrink-0"></i><span>${escapeHtml(message)}</span>`;
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
                 toast.style.transition = 'opacity 0.3s ease';
                 setTimeout(() => toast.remove(), 300);
-            }, 3200);
+            }, 3500);
         }
 
         /* ===================================================================
-           11. PERMULAAN APLIKASI (INITIALIZATION)
+           11. DEDAHKAN FUNGSI KE GLOBAL WINDOW UNTUK ATRIBUT HTML INLINE
            =================================================================== */
-        window.addEventListener('DOMContentLoaded', () => {
-            loadData();
+        Object.assign(window, {
+            handleLogoFallback,
+            switchView,
+            toggleMobileMenu,
+            handleAdminButtonClick,
+            openLoginModal,
+            closeLoginModal,
+            togglePasswordVisibility,
+            handleAdminLogin,
+            handleAdminLogout,
+            switchVisualTab,
+            changeCalendarMonth,
+            selectCalendarDate,
+            renderAllActivitiesByMonth,
+            renderCompletedView,
+            toggleCarouselAutoplay,
+            moveCarousel,
+            goToCarouselSlide,
+            openActivityModal,
+            closeActivityModal,
+            switchAdminTab,
+            handleImageUpload,
+            updateImagePreview,
+            handleActivitySubmit,
+            editActivity,
+            resetActivityForm,
+            confirmDeleteActivity,
+            handleAboutSubmit,
+            handleTeamSubmit,
+            editTeamMember,
+            resetTeamForm,
+            confirmDeleteTeamMember,
+            handleLogoUpload,
+            resetLogoToDefault,
+            handleSocialSubmit,
+            handleChangePassword,
+            seedDefaultDataToFirestore,
+            openResetConfirmModal,
+            closeConfirmModal
+        });
+
+        /* ===================================================================
+           12. PERMULAAN APLIKASI (INITIALIZATION)
+           =================================================================== */
+        function initApp() {
             applyGlobalBranding();
             switchView('takwim');
-        });
+            startAuthListener();
+            startFirestoreListeners();
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
